@@ -1,0 +1,6977 @@
+{
+ "presets": {
+  "snow": [
+   {
+    "source": "world1/23rd_airborne.stl",
+    "ambient": [
+     0.9,
+     0.8,
+     1.0
+    ],
+    "brightness": 0.9,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (scroll-offset-x 450)\n      (scroll-offset-y 120)\n      (color 1 0.8 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowmountain_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 0.8 0.8)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (gradient\n      (top_color 0.3 0.1 0.6)\n      (bottom_color 0.88 0.45 0.1)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "world1/above_arctic_skies.stl",
+    "ambient": [
+     0.8980392,
+     0.9,
+     1.0
+    ],
+    "brightness": 0.933,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (color 1 0.8 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (scroll-speed-x -20)\n      (speed 0.25)\n      (image \"/images/background/arcticskies/arcticskies3.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y 15)\n      (color 1 1 1 0.8)\n      (alignment \"bottom\")\n      (scroll-speed-x -50)\n      (speed 1.2)\n      (image \"/images/background/arcticskies/arcticskies3.png\")\n      (z-pos 200)\n    )",
+     "    (background\n      (color 1 0.9 1)\n      (alignment \"bottom\")\n      (speed 0.1)\n      (image \"/images/background/antarctic/ice_mountains.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 0.8 0.8)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 0.8 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (blend \"none\")\n      (top_color 0.4 0.4 0.7)\n      (bottom_color 1 0.5 0.3)\n    )",
+     "    (gradient\n      (top_color 1 1 1 0)\n      (bottom_color 1 1 1)\n      (z-pos -250)\n    )",
+     "    (gradient\n      (top_color 0.9254902 0.7372549 1 0)\n      (bottom_color 1 1 1 0.6)\n      (z-pos -200)\n    )"
+    ]
+   },
+   {
+    "source": "world1/antarctic_outpost.stl",
+    "ambient": [
+     0.9,
+     0.9,
+     1.0
+    ],
+    "brightness": 0.933,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"top\")\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 0.9 0.9 0.9)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.4 0.5 0.7)\n      (bottom_color 1 1 1)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "world1/between_glaciers.stl",
+    "ambient": [
+     0.9,
+     0.9,
+     1.0
+    ],
+    "brightness": 0.933,
+    "height": 100,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (scroll-offset-y 10)\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (scroll-speed-x -3)\n      (speed 0.03)\n      (speed-y 0)\n      (image \"/images/background/antarctic/ice_floes_front.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (scroll-speed-x -1)\n      (speed 0.01)\n      (speed-y 0)\n      (image \"/images/background/antarctic/ice_floes_back.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.8980392 0.8980392 0.8980392)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.4 0.4980392 0.6980392)\n      (bottom_color 1 1 1)\n    )"
+    ]
+   },
+   {
+    "source": "world1/bouncy_mountainside.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 80,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-x -120)\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowmountain_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (gradient\n      (top_color 0.5490196 0.6980392 0.8588235)\n      (bottom_color 1 1 1)\n    )",
+     "    (particles-clouds)"
+    ]
+   },
+   {
+    "source": "world1/castle_cutscene.stl",
+    "ambient": [
+     0.4,
+     0.5,
+     0.6
+    ],
+    "brightness": 0.5,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (name \"castle_wall\")\n      (color 0.6 0.6 0.7)\n      (speed 0.7)\n      (image-top \"/images/background/castle/ice_castle.png\")\n      (image \"/images/background/castle/ice_castle.png\")\n      (image-bottom \"/images/background/castle/ice_castle.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (name \"castle_pillars\")\n      (scroll-offset-x 180)\n      (color 0.7 0.8 1)\n      (speed 0.9)\n      (image-top \"/images/background/castle/ice_castle_pillar.png\")\n      (image \"/images/background/castle/ice_castle_pillar.png\")\n      (image-bottom \"/images/background/castle/ice_castle_pillar.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y 150)\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 1)\n    )",
+     "    (particles-clouds\n      (enabled #f)\n      (name \"clouds\")\n    )",
+     "    (particles-snow\n      (enabled #f)\n      (name \"snow\")\n    )"
+    ]
+   },
+   {
+    "source": "world1/crystal_mine.stl",
+    "ambient": [
+     0.88,
+     0.8,
+     1.0
+    ],
+    "brightness": 0.893,
+    "height": 40,
+    "nodes": [
+     "    (background\n      (color 0.95 0.62 0.6)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/retro/arctis_skyline.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.88 0.7 0.8)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 0.92 0.62 0.62)\n      (alignment \"bottom\")\n      (speed 0.01)\n      (speed-y 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_floes_back.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 10)\n      (color 0.9 0.7 0.68)\n      (alignment \"bottom\")\n      (speed 0.03)\n      (speed-y 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_floes_front.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (name \"vignette\")\n      (color 1 1 1)\n      (speed 0)\n      (fill #t)\n      (target \"lightmap\")\n      (image \"images/background/misc/transparent_up.png\")\n    )",
+     "    (background\n      (color 0.95 0.65 0.72)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.25 0.1 0.4)\n      (bottom_color 0.88 0.45 0.1)\n    )"
+    ]
+   },
+   {
+    "source": "world1/entrance_cave.stl",
+    "ambient": [
+     0.65,
+     0.72,
+     1.0
+    ],
+    "brightness": 0.79,
+    "height": 45,
+    "nodes": [
+     "    (background\n      (scroll-offset-x -350)\n      (scroll-offset-y 80)\n      (color 0.1 0.2 0.35)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowmountain_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.3 0.42 0.5)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"top\")\n      (speed 0)\n      (image \"/images/background/misc/skybox_stars.png\")\n      (z-pos -301)\n    )",
+     "    (background\n      (color 0.3 0.42 0.5)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 0.2 0.3 0.45)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_hills.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 120)\n      (color 0.32 0.42 0.5)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-x 50)\n      (scroll-offset-y -250)\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/moon_glow.png\")\n    )",
+     "    (gradient\n      (top_color 0 0 0.05)\n      (bottom_color 0 0.3 0.5)\n      (z-pos -305)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "world1/fork_in_the_road.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 45,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y 100)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y 50)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_hills.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 1)\n    )"
+    ]
+   },
+   {
+    "source": "world1/frosted_fields.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 40,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y 50)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y 20)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_hills.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 1)\n    )"
+    ]
+   },
+   {
+    "source": "world1/into_stars.stl",
+    "ambient": [
+     0.65,
+     0.72,
+     1.0
+    ],
+    "brightness": 0.79,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (color 0.2 0.3 0.45)\n      (alignment \"bottom\")\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.5 0.65 0.8)\n      (alignment \"bottom\")\n      (scroll-speed-x -20)\n      (speed 0.7)\n      (image \"/images/background/arcticskies/arcticskies3.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y 15)\n      (color 1 1 1 0.8)\n      (alignment \"bottom\")\n      (scroll-speed-x -50)\n      (speed 1.2)\n      (image \"/images/background/arcticskies/arcticskies3.png\")\n      (z-pos 200)\n    )",
+     "    (background\n      (scroll-offset-y 50)\n      (color 0.1 0.2 0.35)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/skybox_stars.png\")\n      (z-pos -302)\n    )",
+     "    (background\n      (scroll-offset-y 80)\n      (color 0.7568628 0.8705882 1 0.15)\n      (speed 0.05)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/arcticskies/arcticskies3.png\")\n      (image-bottom \"/images/background/misc/transparent_up.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (scroll-offset-x 50)\n      (scroll-offset-y -250)\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/moon_glow.png\")\n    )",
+     "    (gradient\n      (blend \"none\")\n      (top_color 0 0 0.05)\n      (bottom_color 0 0.3 0.5)\n      (z-pos -305)\n    )",
+     "    (particles-clouds\n      (fog_opacity 20)\n      (y_speed 0.5)\n    )"
+    ]
+   },
+   {
+    "source": "world1/intro.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0.01)\n      (speed-y 0)\n      (image \"/images/background/antarctic/ice_floes_back.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -285)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0.03)\n      (speed-y 0)\n      (image \"/images/background/antarctic/ice_floes_front.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -292)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -291)\n    )",
+     "    (gradient\n      (top_color 0.7 0.6 0.9)\n      (bottom_color 1 0.9 0.8)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "world1/journey_begins.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 35,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (image-bottom \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image-top \"/images/background/misc/skybox.png\")\n      (image \"/images/background/misc/skybox.png\")\n      (image-bottom \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image-top \"/images/background/misc/clouds.png\")\n      (image \"/images/background/misc/clouds.png\")\n      (image-bottom \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 1)\n    )"
+    ]
+   },
+   {
+    "source": "world1/more_snowballs.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 55,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y 60)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5490196 0.6980392 0.8588235)\n      (bottom_color 1 1 1)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "world1/night_chill.stl",
+    "ambient": [
+     0.65,
+     0.72,
+     1.0
+    ],
+    "brightness": 0.79,
+    "height": 65,
+    "nodes": [
+     "    (background\n      (scroll-offset-y -50)\n      (color 0.32 0.42 0.5)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y -20)\n      (color 0.2 0.3 0.45)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_hills.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.1 0.2 0.35)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.1 0.32 0.4)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/skybox_stars.png\")\n      (z-pos -303)\n    )",
+     "    (background\n      (color 0.3 0.42 0.5)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-x 50)\n      (scroll-offset-y -250)\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/moon_glow.png\")\n    )",
+     "    (gradient\n      (top_color 0 0 0.05)\n      (bottom_color 0 0.3 0.5)\n      (z-pos -305)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "world1/path_in_clouds.stl",
+    "ambient": [
+     0.9999999,
+     0.9999999,
+     0.9999999
+    ],
+    "brightness": 1.0,
+    "height": 55,
+    "nodes": [
+     "    (background\n      (color 0.9999999 0.9 0.9)\n      (alignment \"bottom\")\n      (speed 0.1)\n      (image \"/images/background/antarctic/ice_mountains.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 0.8 0.8)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 0.82 0.85)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (gradient\n      (top_color 0.8 0.45 0.72)\n      (bottom_color 1 1 0.6)\n    )",
+     "    (gradient\n      (top_color 1 1 1 0)\n      (bottom_color 1 1 1 0.8)\n      (z-pos -150)\n    )",
+     "    (particles-clouds\n      (intensity 50)\n    )"
+    ]
+   },
+   {
+    "source": "world1/shattered_bridge.stl",
+    "ambient": [
+     0.9,
+     0.9,
+     1.0
+    ],
+    "brightness": 0.933,
+    "height": 60,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.8980392 0.8980392 0.8980392)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0.01)\n      (speed-y 0)\n      (image \"/images/background/antarctic/ice_floes_back.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 10)\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0.03)\n      (speed-y 0)\n      (image \"/images/background/antarctic/ice_floes_front.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (gradient\n      (blend \"none\")\n      (top_color 0.4 0.4941176 0.6941177)\n      (bottom_color 1 1 1)\n    )"
+    ]
+   },
+   {
+    "source": "world1/slippery_slide.stl",
+    "ambient": [
+     0.9999999,
+     0.9999999,
+     0.9999999
+    ],
+    "brightness": 1.0,
+    "height": 60,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 80)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_hills.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image-top \"/images/background/misc/clouds.png\")\n      (image \"/images/background/misc/clouds.png\")\n      (image-bottom \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 1)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "world1/somewhat_smaller_bath.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y -50)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 1)\n    )"
+    ]
+   },
+   {
+    "source": "world1/stone_cold.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 55,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowmountain_panorama.png\")\n      (image-bottom \"/images/background/antarctic/snowmountain_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y 200)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image-top \"/images/background/misc/skybox.png\")\n      (image \"/images/background/misc/skybox.png\")\n      (image-bottom \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image-top \"/images/background/misc/clouds.png\")\n      (image \"/images/background/misc/clouds.png\")\n      (image-bottom \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-y 50)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_hills.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (gradient\n      (top_color 0.55 0.7 0.86)\n      (bottom_color 1 1 1)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "world1/welcome_antarctica.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 30,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 1)\n    )"
+    ]
+   },
+   {
+    "source": "world1/yetiwin_cutscene.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 35,
+    "nodes": [
+     "    (background\n      (scroll-offset-y -20)\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 1)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "bonus1/another_cold_day.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 80,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 120)\n      (color 0.9 1 0.9)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains_panorama.png\")\n      (z-pos -325)\n    )",
+     "    (background\n      (scroll-offset-y 360)\n      (color 1 1 1)\n      (speed 0.06)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains.png\")\n    )",
+     "    (background\n      (scroll-offset-x 8)\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -327)\n    )",
+     "    (background\n      (color 0.9 0.9 0.9 0.7)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -330)\n    )",
+     "    (gradient\n      (top_color 1 0.9 0.8)\n      (bottom_color 0.3 0.9 0.4)\n      (z-pos -350)\n    )",
+     "    (particles-snow)",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "bonus1/bonus_dias.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 40,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 80)\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y 80)\n      (color 1 1 1)\n      (speed 0.01)\n      (speed-y 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_floes_back.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 80)\n      (color 1 1 1)\n      (speed 0.03)\n      (speed-y 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_floes_front.png\")\n      (z-pos -200)\n    )",
+     "    (gradient\n      (top_color 0.3 0.4 0.75)\n      (bottom_color 1 1 1)\n    )"
+    ]
+   },
+   {
+    "source": "bonus1/end_of_ice_age.stl",
+    "ambient": [
+     0.9,
+     1.0,
+     0.95
+    ],
+    "brightness": 0.95,
+    "height": 155,
+    "nodes": [
+     "    (background\n      (name \"bg3\")\n      (scroll-offset-y 110)\n      (color 0.4 0.5 0.4)\n      (scroll-speed-x 6)\n      (speed 0.15)\n      (speed-y 0)\n      (image-top \"/images/background/antarctic/ice_floes_front.png\")\n      (image \"/images/background/antarctic/ice_floes_front.png\")\n      (image-bottom \"/images/background/antarctic/ice_floes_front.png\")\n      (z-pos -305)\n    )",
+     "    (background\n      (name \"bg2\")\n      (scroll-offset-y 80)\n      (color 0.4 0.5 0.4)\n      (scroll-speed-x 3)\n      (speed 0.08)\n      (speed-y 0)\n      (image-top \"/images/background/antarctic/ice_floes_back.png\")\n      (image \"/images/background/antarctic/ice_floes_back.png\")\n      (image-bottom \"/images/background/antarctic/ice_floes_back.png\")\n      (z-pos -310)\n    )",
+     "    (background\n      (name \"bg4\")\n      (color 0.8 0.8 0.8 0.37)\n      (scroll-speed-x -45)\n      (speed 1)\n      (image-top \"/images/background/misc/fog.png\")\n      (image \"/images/background/misc/fog.png\")\n      (image-bottom \"/images/background/misc/fog.png\")\n      (z-pos 300)\n    )",
+     "    (background\n      (name \"stars\")\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/skybox_stars.png\")\n      (image \"/images/background/misc/skybox_stars.png\")\n      (image-bottom \"/images/background/misc/skybox_stars.png\")\n      (z-pos -400)\n    )",
+     "    (background\n      (name \"bg1\")\n      (scroll-offset-x 50)\n      (scroll-offset-y 80)\n      (color 0.4 0.5 0.4)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (image-bottom \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -350)\n    )",
+     "    (gradient\n      (name \"backgrad\")\n      (top_color 0 0.2377278 0.1869164)\n      (bottom_color 0.6 1 0.6)\n      (z-pos -500)\n    )",
+     "    (gradient\n      (name \"frontgrad\")\n      (blend \"mod\")\n      (top_color 0.671334 0.6208968 1 0.7)\n      (bottom_color 0.7999998 0.8000002 0.8999999 0.7)\n      (z-pos 301)\n    )"
+    ]
+   },
+   {
+    "source": "bonus1/fire_in_the_sky.stl",
+    "ambient": [
+     0.7,
+     0.4,
+     0.4
+    ],
+    "brightness": 0.5,
+    "height": 54,
+    "nodes": [
+     "    (background\n      (color 0.3 0.2 0.2 0.8)\n      (alignment \"bottom\")\n      (speed 1)\n      (speed-y 0.8)\n      (image-top \"/images/background/arcticskies/arcticskies35.png\")\n      (image \"/images/background/arcticskies/arcticskies35.png\")\n      (image-bottom \"/images/background/arcticskies/arcticskies35.png\")\n      (z-pos 200)\n    )",
+     "    (background\n      (scroll-offset-y 100)\n      (color 0.6 0.4 0.4)\n      (speed 0.15)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains.png\")\n      (z-pos -285)\n    )",
+     "    (background\n      (scroll-offset-y 80)\n      (color 0.2 0.1 0.1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowmountain_panorama.png\")\n      (z-pos -295)\n    )",
+     "    (background\n      (color 1 0.9 0.6)\n      (scroll-speed-y -35)\n      (speed 0)\n      (image \"/images/background/misc/fog.png\")\n    )",
+     "    (gradient\n      (blend \"add\")\n      (top_color 0 0 0)\n      (bottom_color 0.7 0.3 0 0.4)\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0 0 0)\n      (bottom_color 0.4 0 0)\n      (z-pos -320)\n    )",
+     "    (gradient\n      (top_color 0 0 0 0.6)\n      (bottom_color 1 1 1 0)\n    )"
+    ]
+   },
+   {
+    "source": "bonus1/fjerd.stl",
+    "ambient": [
+     1.0,
+     0.9,
+     1.0
+    ],
+    "brightness": 0.967,
+    "height": 170,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 80)\n      (color 0.8 0.7 0.8)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -400)\n    )",
+     "    (background\n      (scroll-offset-y 95)\n      (color 1 1 1)\n      (scroll-speed-x 5)\n      (speed 0.1)\n      (speed-y 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_floes_front.png\")\n      (z-pos -390)\n    )",
+     "    (background\n      (color 0.9 1 0.9)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -410)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -415)\n    )",
+     "    (background\n      (scroll-offset-x 1728)\n      (scroll-offset-y 1552)\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/skybox_stars.png\")\n      (z-pos -420)\n    )",
+     "    (background\n      (scroll-offset-y 90)\n      (color 1 1 1)\n      (scroll-speed-x 2.5)\n      (speed 0.05)\n      (speed-y 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_floes_back.png\")\n      (z-pos -390)\n    )",
+     "    (gradient\n      (direction \"horizontal\")\n      (blend \"none\")\n      (top_color 0.2946906 0.2289158 0.6)\n      (bottom_color 0 0.8 0.6)\n      (z-pos -450)\n    )",
+     "    (gradient\n      (direction \"horizontal\")\n      (blend \"mod\")\n      (top_color 0.5 0.4 0.6)\n      (bottom_color 0.7 0.9 0.9)\n      (z-pos -380)\n    )",
+     "    (gradient\n      (direction \"horizontal\")\n      (blend \"mod\")\n      (top_color 0.9 0.8 0.9)\n      (bottom_color 0.8 1 0.9)\n      (z-pos 300)\n    )"
+    ]
+   },
+   {
+    "source": "bonus1/penguins_cant_fly.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 300,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 175)\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowmountain_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"top\")\n      (scroll-speed-x -4)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -301)\n    )",
+     "    (background\n      (scroll-offset-y 1300)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (gradient\n      (blend \"none\")\n      (top_color 0 0.3 0.6)\n      (bottom_color 0.5137255 0.7921569 1 0)\n      (z-pos -500)\n    )",
+     "    (gradient\n      (direction \"horizontal\")\n      (blend \"add\")\n      (top_color 0 0.003921569 0 0)\n      (bottom_color 0.6 0.7 0.7 0.6)\n      (z-pos -499)\n    )"
+    ]
+   },
+   {
+    "source": "bonus1/pipe_down_over_there.stl",
+    "ambient": [
+     0.8,
+     0.7,
+     0.75
+    ],
+    "brightness": 0.75,
+    "height": 100,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 180)\n      (color 0.6221043 0.4114274 0.4096114)\n      (speed 0.05)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains.png\")\n    )",
+     "    (background\n      (scroll-offset-y 100)\n      (color 0.4 0.1845613 0.2578785)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains_panorama.png\")\n      (z-pos -325)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/skybox_stars.png\")\n      (z-pos -350)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (scroll-speed-x 16)\n      (speed 1)\n      (image \"/images/background/arcticskies/arcticskies3.png\")\n      (z-pos 140)\n    )",
+     "    (background\n      (color 0.5 0.3 0.3)\n      (alignment \"top\")\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -330)\n    )",
+     "    (gradient\n      (top_color 0.1 0 0.1)\n      (bottom_color 1 0.6 0.6)\n      (z-pos -500)\n    )",
+     "    (gradient\n      (direction \"horizontal\")\n      (top_color 0.1 0 0.1 0)\n      (bottom_color 0.8 0.6 0.6 0.6)\n      (z-pos -400)\n    )",
+     "    (gradient\n      (blend \"mod\")\n      (top_color 1 0.8 0.8)\n      (bottom_color 1 0.9 0.8)\n      (z-pos 300)\n    )",
+     "    (particles-snow\n      (z-pos -280)\n    )"
+    ]
+   },
+   {
+    "source": "bonus1/refisherator.stl",
+    "ambient": [
+     0.6,
+     0.6,
+     0.8
+    ],
+    "brightness": 0.667,
+    "height": 100,
+    "nodes": [
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (alignment \"bottom\")\n      (speed 0)\n      (image \"/images/background/antarctic/snow_panorama.png\")\n    )",
+     "    (background\n      (color 1 1 1 0.7)\n      (alignment \"top\")\n      (scroll-speed-x 8)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -301)\n    )",
+     "    (gradient\n      (top_color 0.7782359 0.8347884 1)\n      (bottom_color 0.9999999 0.9999999 0.9999999)\n      (z-pos -302)\n    )",
+     "    (gradient\n      (top_color 0.9999999 0.9999999 0.9999999 0)\n      (bottom_color 1 1 1 0.5)\n    )"
+    ]
+   },
+   {
+    "source": "bonus1/snowmans_land.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 80,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 30)\n      (color 1 1 1 0.7)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_panorama.png\")\n      (z-pos -310)\n    )",
+     "    (background\n      (scroll-offset-y 66)\n      (color 1 1 1)\n      (speed 0.08)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snow_hills.png\")\n    )",
+     "    (background\n      (scroll-offset-y 120)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/snowy_trees.png\")\n      (image-bottom \"/images/background/antarctic/snow_bottom.png\")\n      (z-pos -290)\n    )",
+     "    (gradient\n      (top_color 1 1 1)\n      (bottom_color 1 0.5 0.6)\n      (z-pos -320)\n    )",
+     "    (gradient\n      (blend \"mod\")\n      (top_color 1 0.9 0.9 0.8)\n      (bottom_color 1 0.9 0.9 0.7)\n      (z-pos -100)\n    )",
+     "    (gradient\n      (blend \"mod\")\n      (top_color 1 0.9 0.9)\n      (bottom_color 1 0.9 0.8)\n      (z-pos -295)\n    )",
+     "    (gradient\n      (blend \"mod\")\n      (top_color 1 1 1)\n      (bottom_color 1 0.9 0.9)\n      (z-pos -305)\n    )",
+     "    (particles-snow)"
+    ]
+   },
+   {
+    "source": "bonus1/where_everything_possible.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 90,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 150)\n      (color 1 0.82 0.85)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 0.8 0.8)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 0.8 0.8)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (scroll-speed-x -20)\n      (speed 0.25)\n      (image \"/images/background/arcticskies/arcticskies3.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y 220)\n      (color 1 0.9 0.9)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/antarctic/ice_mountains.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 15)\n      (color 1 1 1 0.8)\n      (alignment \"bottom\")\n      (scroll-speed-x -50)\n      (speed 1.2)\n      (image \"/images/background/arcticskies/arcticskies3.png\")\n      (z-pos 200)\n    )",
+     "    (gradient\n      (top_color 0.8 0.45 0.72)\n      (bottom_color 1 1 0.6)\n    )",
+     "    (particles-clouds)"
+    ]
+   }
+  ],
+  "forest": [
+   {
+    "source": "world2/ancient_ruin.stl",
+    "ambient": [
+     0.58,
+     0.55,
+     0.6
+    ],
+    "brightness": 0.577,
+    "height": 125,
+    "nodes": [
+     "    (background\n      (color 0.6 0.6 0.6)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y -400)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y -300)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y -280)\n      (color 0.9 0.88 0.9)\n      (alignment \"bottom\")\n      (speed 0.1)\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -235)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -20)\n      (speed 1.1)\n      (image-top \"/images/background/misc/fog.png\")\n      (image \"/images/background/misc/fog.png\")\n      (image-bottom \"/images/background/misc/fog.png\")\n      (z-pos 200)\n    )",
+     "    (background\n      (scroll-offset-y -1445)\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (scroll-speed-x -1.2)\n      (speed 0.6)\n      (image \"/images/background/halloween/fog.png\")\n      (z-pos -190)\n    )",
+     "    (gradient\n      (top_color 0.3 0.3 0.4)\n      (bottom_color 0.6 0.6 0.5)\n    )",
+     "    (gradient\n      (top_color 1 1 1 0)\n      (bottom_color 1 1 1)\n      (z-pos -240)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1 0)\n      (bottom_color 1 1 1 0.7)\n      (z-pos -225)\n    )"
+    ]
+   },
+   {
+    "source": "world2/bouncy_coils.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 80,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y -50)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0)\n    )"
+    ]
+   },
+   {
+    "source": "world2/corrupted_cutscene.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 40,
+    "nodes": [
+     "    (background\n      (scroll-offset-y -120)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y -120)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y -135)\n      (color 1 1 1)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (image-bottom \"/images/background/forest/forest_bottom.png\")\n      (z-pos -235)\n    )",
+     "    (background\n      (name \"fog\")\n      (color 0.6 0.5 0.8 0.6)\n      (scroll-speed-x -5)\n      (speed 1.2)\n      (target \"lightmap\")\n      (image-top \"/images/background/misc/fog.png\")\n      (image \"/images/background/misc/fog.png\")\n      (image-bottom \"/images/background/misc/fog.png\")\n      (z-pos 200)\n    )",
+     "    (background\n      (scroll-offset-y -120)\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0)\n    )"
+    ]
+   },
+   {
+    "source": "world2/crumbling_path.stl",
+    "ambient": [
+     0.88,
+     0.8,
+     1.0
+    ],
+    "brightness": 0.893,
+    "height": 80,
+    "nodes": [
+     "    (background\n      (color 0.8 0.68 0.7)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y 100)\n      (color 0.82 0.75 0.8)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 180)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 0.8 0.7 0.75)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (color 0.88 0.7 0.8)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 0.88 0.7 0.8)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.25 0.2 0.4)\n      (bottom_color 0.88 0.45 0)\n    )"
+    ]
+   },
+   {
+    "source": "world2/drop_ball.stl",
+    "ambient": [
+     0.88,
+     0.8,
+     1.0
+    ],
+    "brightness": 0.893,
+    "height": 185,
+    "nodes": [
+     "    (background\n      (color 0.8 0.68 0.7)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y 200)\n      (color 0.8 0.68 0.7)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (image-bottom \"/images/background/forest/forest_bottom.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (color 0.88 0.7 0.8)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (scroll-offset-y 700)\n      (color 0.9 0.82 0.8)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.88 0.7 0.8)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-y 1200)\n      (color 0.9 0.82 0.8)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (gradient\n      (top_color 0.25 0.1 0.4)\n      (bottom_color 0.88 0.45 0.1)\n    )"
+    ]
+   },
+   {
+    "source": "world2/find_bigger_fish.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 60,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/forest_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y -150)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (scroll-offset-y -220)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-y -100)\n      (color 1 1 1)\n      (speed 0.1)\n      (target \"lightmap\")\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (gradient\n      (top_color 0.5 0.75 1)\n      (bottom_color 1 1 0.5)\n    )"
+    ]
+   },
+   {
+    "source": "world2/flooded_chambers.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 100,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y -150)\n      (color 1 1 1)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (scroll-offset-y -250)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0)\n    )"
+    ]
+   },
+   {
+    "source": "world2/floral_blossom.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 135,
+    "nodes": [
+     "    (background\n      (scroll-offset-y -720)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/forest_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.75 0.85 0.9)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 0.75 0.85 0.9)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-y -425)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (gradient\n      (top_color 0.2 0.3 0.5)\n      (bottom_color 0.8 0.8 0.2)\n    )",
+     "    (particles-rain\n      (intensity 0.2)\n      (angle -1)\n    )"
+    ]
+   },
+   {
+    "source": "world2/ghosttreewin_cutscene.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (scroll-offset-y -180)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.6 0.7 0.8)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1 0.5)\n      (scroll-speed-x -15)\n      (speed 1.1)\n      (image-top \"/images/background/misc/fog.png\")\n      (image \"/images/background/misc/fog.png\")\n      (image-bottom \"/images/background/misc/fog.png\")\n      (z-pos 200)\n    )",
+     "    (background\n      (color 0.6 0.7 0.8)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-x 120)\n      (scroll-offset-y -100)\n      (color 1 1 1)\n      (speed 0.1)\n      (target \"lightmap\")\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (scroll-offset-x 60)\n      (scroll-offset-y -120)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (gradient\n      (top_color 0.15 0.3 0.6)\n      (bottom_color 0.8 0.8 0.2)\n    )",
+     "    (particles-rain\n      (intensity 0.2)\n      (angle -1)\n    )"
+    ]
+   },
+   {
+    "source": "world2/going_underground.stl",
+    "ambient": [
+     0.75,
+     0.8,
+     1.0
+    ],
+    "brightness": 0.85,
+    "height": 115,
+    "nodes": [
+     "    (background\n      (name \"bg_layer2\")\n      (scroll-offset-y -460)\n      (color 0.38 0.45 0.6)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (name \"bg_layer1\")\n      (scroll-offset-y -700)\n      (color 0.42 0.5 0.6)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 0.22 0.28 0.45)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.22 0.28 0.45)\n      (alignment \"top\")\n      (speed 0)\n      (image \"/images/background/misc/clouds_storm.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/skybox_stars.png\")\n      (z-pos -295)\n    )",
+     "    (background\n      (color 0.22 0.28 0.45)\n      (alignment \"top\")\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/skybox_storm.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (name \"bg_layer3\")\n      (scroll-offset-y -220)\n      (color 0.3 0.4 0.5)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (gradient\n      (top_color 0 0 0.05)\n      (bottom_color 0 0.3 0.5)\n    )",
+     "    (particles-rain)"
+    ]
+   },
+   {
+    "source": "world2/granito_village.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 100,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (scroll-offset-y -150)\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -210)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0.5)\n    )"
+    ]
+   },
+   {
+    "source": "world2/mouldy_grotto.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 35,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y -50)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y -80)\n      (color 1 1 1)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (image-bottom \"/images/background/forest/forest_bottom.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0)\n    )"
+    ]
+   },
+   {
+    "source": "world2/mount_crushmore.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 80,
+    "nodes": [
+     "    (background\n      (color 0.9 0.9 0.7)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -335)\n    )",
+     "    (background\n      (scroll-offset-y 200)\n      (color 1 1 1)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 0.9)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-y 150)\n      (color 0.8 0.8 0.8)\n      (alignment \"bottom\")\n      (speed 0)\n      (image \"/images/background/forest/mountain.png\")\n    )",
+     "    (background\n      (scroll-offset-y 350)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -150)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0)\n      (z-pos -350)\n    )",
+     "    (gradient\n      (top_color 0.4980392 0.6980392 1 0.3)\n      (bottom_color 1 1 0 0.2)\n      (z-pos -290)\n    )"
+    ]
+   },
+   {
+    "source": "world2/owls_skydive_commando.stl",
+    "ambient": [
+     0.75,
+     0.8,
+     1.0
+    ],
+    "brightness": 0.85,
+    "height": 80,
+    "nodes": [
+     "    (background\n      (color 0.22 0.28 0.45)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.22 0.28 0.45)\n      (alignment \"top\")\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/skybox_storm.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (scroll-offset-y 40)\n      (color 0.38 0.45 0.6)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 50)\n      (color 0.42 0.5 0.6)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 0.22 0.28 0.45)\n      (alignment \"top\")\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/clouds_storm.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 0.3 0.4 0.5)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image \"/images/background/misc/skybox_stars.png\")\n      (z-pos -295)\n    )",
+     "    (gradient\n      (top_color 0 0 0.05)\n      (bottom_color 0 0.3 0.5)\n    )",
+     "    (particles-rain\n      (intensity 0.1)\n      (enabled #f)\n      (name \"rain\")\n    )"
+    ]
+   },
+   {
+    "source": "world2/penguin_on_tree.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 75,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 300)\n      (color 1 1 1)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (gradient\n      (top_color 0.6 0.7 0.8)\n      (bottom_color 1 1 0.9)\n    )",
+     "    (gradient\n      (top_color 1 1 1 0)\n      (bottom_color 0.8 1 1 0.35)\n      (z-pos -220)\n    )",
+     "    (particles-clouds)"
+    ]
+   },
+   {
+    "source": "world2/rock_roll.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 60,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/forest_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y -100)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y -80)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 0.9)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0)\n    )"
+    ]
+   },
+   {
+    "source": "world2/shallow_green.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 35,
+    "nodes": [
+     "    (background\n      (color 1 1 1)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/forest_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 0.9)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0)\n    )"
+    ]
+   },
+   {
+    "source": "world2/shocking.stl",
+    "ambient": [
+     0.5,
+     0.55,
+     0.6
+    ],
+    "brightness": 0.55,
+    "height": 60,
+    "nodes": [
+     "    (background\n      (color 0.6 0.62 0.78)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y -100)\n      (color 0.8 0.8 0.95)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"top\")\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/clouds_storm.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"top\")\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/skybox_storm.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (scroll-offset-y -80)\n      (color 0.78 0.78 0.9)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.5 0.5 0.7)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (gradient\n      (top_color 0.16 0.18 0.2)\n      (bottom_color 0.12 0.2 0.4)\n    )",
+     "    (particles-rain\n      (intensity 2)\n    )"
+    ]
+   },
+   {
+    "source": "world2/three_sheets_wind.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 90,
+    "nodes": [
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (scroll-offset-y -160)\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (scroll-offset-y -20)\n      (color 0.6 0.8 0.7)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (scroll-offset-y -100)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.01)\n      (target \"lightmap\")\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -240)\n    )",
+     "    (gradient\n      (top_color 0.5 0.7 1)\n      (bottom_color 1 1 0)\n    )"
+    ]
+   },
+   {
+    "source": "world2/tux_builder.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (scroll-offset-y -50)\n      (color 1 1 1)\n      (speed 0.1)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain_trees.png\")\n      (z-pos -230)\n    )",
+     "    (background\n      (scroll-offset-y -50)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 20)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/mountain.png\")\n      (z-pos -250)\n    )",
+     "    (gradient\n      (top_color 0.5 0.75 1)\n      (bottom_color 1 1 0.5)\n    )"
+    ]
+   },
+   {
+    "source": "world2/welcome_forest.stl",
+    "ambient": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "brightness": 1.0,
+    "height": 55,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 20)\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/woodland.png\")\n      (image-bottom \"/images/background/forest/woodland_bottom.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y 60)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/trees_back.png\")\n      (image-bottom \"/images/background/forest/trees_bottom.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 0.8 0.8)\n      (scroll-speed-x -0.1)\n      (speed 0)\n      (image-top \"/images/background/misc/skybox.png\")\n      (image \"/images/background/misc/skybox.png\")\n      (image-bottom \"/images/background/misc/skybox.png\")\n      (z-pos -290)\n    )",
+     "    (background\n      (color 1 0.8 0.8)\n      (scroll-speed-x -2)\n      (speed 0)\n      (image-top \"/images/background/misc/clouds.png\")\n      (image \"/images/background/misc/clouds.png\")\n      (image-bottom \"/images/background/misc/clouds.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 0.9 0.95)\n      (alignment \"bottom\")\n      (speed 0)\n      (image-top \"/images/background/misc/transparent_up.png\")\n      (image \"/images/background/forest/forest_panorama.png\")\n      (image-bottom \"/images/background/forest/forest_panorama.png\")\n      (z-pos -250)\n    )",
+     "    (gradient\n      (blend \"none\")\n      (top_color 1 0.62 0.65)\n      (bottom_color 1 1 0.5)\n    )"
+    ]
+   }
+  ],
+  "cave": [
+   {
+    "source": "world1/deep_dive_chill.stl",
+    "ambient": [
+     0.36,
+     0.45,
+     0.68
+    ],
+    "brightness": 0.497,
+    "height": 120,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 100)\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.5)\n      (image-top \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_middle.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.9999989 0.9096408 0.9331161)\n      (speed 0.3)\n      (image-top \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (z-pos -280)\n    )",
+     "    (background\n      (color 1 1 1 0.7)\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/vignette.png\")\n      (z-pos 300)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.7)\n      (image-top \"/images/background/ice_cave/ice_cave_front.png\")\n      (image \"/images/background/ice_cave/ice_cave_front.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_front.png\")\n      (z-pos -200)\n    )"
+    ]
+   },
+   {
+    "source": "world1/end_of_tunnel.stl",
+    "ambient": [
+     0.4,
+     0.45,
+     0.6
+    ],
+    "brightness": 0.483,
+    "height": 85,
+    "nodes": [
+     "    (background\n      (color 1 1 1 0.7)\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/vignette.png\")\n      (z-pos 200)\n    )",
+     "    (background\n      (scroll-offset-y -150)\n      (color 1 1 1)\n      (speed 0.5)\n      (image-top \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_middle.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y -200)\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.7)\n      (image-top \"/images/background/ice_cave/ice_cave_front.png\")\n      (image \"/images/background/ice_cave/ice_cave_front.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_front.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (speed 0.3)\n      (image-top \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (z-pos -250)\n    )"
+    ]
+   },
+   {
+    "source": "world1/ice_in_the_hole.stl",
+    "ambient": [
+     0.4,
+     0.45,
+     0.6
+    ],
+    "brightness": 0.483,
+    "height": 70,
+    "nodes": [
+     "    (background\n      (scroll-offset-y 50)\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.3)\n      (image-top \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (scroll-offset-y -300)\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.5)\n      (image-top \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_middle.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (scroll-offset-y -300)\n      (color 1 1 1)\n      (speed 0.7)\n      (image-top \"/images/background/ice_cave/ice_cave_front.png\")\n      (image \"/images/background/ice_cave/ice_cave_front.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_front.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1 0.7)\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/vignette.png\")\n      (z-pos 300)\n    )"
+    ]
+   },
+   {
+    "source": "world1/living_inside_fridge.stl",
+    "ambient": [
+     0.4,
+     0.45,
+     0.6
+    ],
+    "brightness": 0.483,
+    "height": 80,
+    "nodes": [
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.3)\n      (image-top \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.5)\n      (image-top \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_middle.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.7)\n      (image-top \"/images/background/ice_cave/ice_cave_front.png\")\n      (image \"/images/background/ice_cave/ice_cave_front.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_front.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1)\n      (scroll-speed-x -30)\n      (speed 1.1)\n      (image-top \"/images/background/misc/fog.png\")\n      (image \"/images/background/misc/fog.png\")\n      (image-bottom \"/images/background/misc/fog.png\")\n      (z-pos 200)\n    )",
+     "    (background\n      (color 1 1 1 0.7)\n      (speed 0)\n      (fill #t)\n      (target \"lightmap\")\n      (image \"/images/background/misc/vignette.png\")\n      (z-pos 300)\n    )"
+    ]
+   },
+   {
+    "source": "world1/or_just_me.stl",
+    "ambient": [
+     0.4,
+     0.45,
+     0.6
+    ],
+    "brightness": 0.483,
+    "height": 60,
+    "nodes": [
+     "    (background\n      (color 0.4980392 0.6 0.6980392)\n      (speed 0.3)\n      (image-top \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.4980392 0.6 0.6980392)\n      (speed 0.5)\n      (image-top \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_middle.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.5 0.6 0.7)\n      (speed 0.7)\n      (image-top \"/images/background/ice_cave/ice_cave_front.png\")\n      (image \"/images/background/ice_cave/ice_cave_front.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_front.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1 0.7)\n      (speed 0)\n      (fill #t)\n      (image \"/images/background/misc/vignette.png\")\n      (z-pos 300)\n    )"
+    ]
+   },
+   {
+    "source": "world1/under_the_ice.stl",
+    "ambient": [
+     0.4,
+     0.45,
+     0.6
+    ],
+    "brightness": 0.483,
+    "height": 50,
+    "nodes": [
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.3)\n      (image-top \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_backwall.png\")\n      (z-pos -250)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.5)\n      (image-top \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image \"/images/background/ice_cave/ice_cave_middle.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_middle.png\")\n      (z-pos -220)\n    )",
+     "    (background\n      (color 0.9999999 0.9999999 0.9999999)\n      (speed 0.7)\n      (image-top \"/images/background/ice_cave/ice_cave_front.png\")\n      (image \"/images/background/ice_cave/ice_cave_front.png\")\n      (image-bottom \"/images/background/ice_cave/ice_cave_front.png\")\n      (z-pos -200)\n    )",
+     "    (background\n      (color 1 1 1 0.7)\n      (speed 0)\n      (fill #t)\n      (target \"lightmap\")\n      (image \"/images/background/misc/vignette.png\")\n      (z-pos 200)\n    )"
+    ]
+   }
+  ]
+ },
+ "stamps": {
+  "snow": [
+   {
+    "grid": [
+     [
+      106,
+      107,
+      108
+     ],
+     [
+      109,
+      110,
+      111
+     ]
+    ],
+    "count": 74
+   },
+   {
+    "grid": [
+     [
+      5203,
+      5204
+     ]
+    ],
+    "count": 70
+   },
+   {
+    "grid": [
+     [
+      122,
+      123
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      1345,
+      1344
+     ]
+    ],
+    "count": 52
+   },
+   {
+    "grid": [
+     [
+      2625,
+      2626
+     ]
+    ],
+    "count": 39
+   },
+   {
+    "grid": [
+     [
+      2623,
+      2624
+     ]
+    ],
+    "count": 32
+   },
+   {
+    "grid": [
+     [
+      122,
+      123
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      1345,
+      1344
+     ]
+    ],
+    "count": 21
+   },
+   {
+    "grid": [
+     [
+      122,
+      123
+     ],
+     [
+      1345,
+      1344
+     ]
+    ],
+    "count": 21
+   },
+   {
+    "grid": [
+     [
+      1321,
+      1322,
+      1323,
+      1324
+     ],
+     [
+      1325,
+      1326,
+      1327,
+      1328
+     ],
+     [
+      1329,
+      1330,
+      1331,
+      1332
+     ],
+     [
+      1333,
+      1334,
+      1335,
+      1336
+     ]
+    ],
+    "count": 17
+   },
+   {
+    "grid": [
+     [
+      130
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      4967
+     ]
+    ],
+    "count": 15
+   },
+   {
+    "grid": [
+     [
+      7399,
+      7400
+     ],
+     [
+      7401,
+      7402
+     ]
+    ],
+    "count": 6
+   },
+   {
+    "grid": [
+     [
+      4145,
+      4146,
+      4147,
+      4148
+     ],
+     [
+      4149,
+      4150,
+      4151,
+      4152
+     ]
+    ],
+    "count": 6
+   },
+   {
+    "grid": [
+     [
+      4137,
+      4138,
+      4139,
+      4140
+     ],
+     [
+      4141,
+      4142,
+      4143,
+      4144
+     ]
+    ],
+    "count": 6
+   },
+   {
+    "grid": [
+     [
+      122,
+      123,
+      0,
+      0
+     ],
+     [
+      124,
+      125,
+      0,
+      0
+     ],
+     [
+      1345,
+      1344,
+      5203,
+      5204
+     ]
+    ],
+    "count": 5
+   },
+   {
+    "grid": [
+     [
+      0,
+      106,
+      107,
+      108
+     ],
+     [
+      24,
+      109,
+      110,
+      111
+     ]
+    ],
+    "count": 5
+   },
+   {
+    "grid": [
+     [
+      4094,
+      4095
+     ],
+     [
+      4096,
+      4097
+     ],
+     [
+      4098,
+      4099
+     ],
+     [
+      4562,
+      4563
+     ],
+     [
+      4573,
+      4574
+     ],
+     [
+      4595,
+      4596
+     ],
+     [
+      4606,
+      4607
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      122,
+      123,
+      0,
+      0
+     ],
+     [
+      124,
+      125,
+      0,
+      0
+     ],
+     [
+      124,
+      125,
+      0,
+      0
+     ],
+     [
+      1345,
+      1344,
+      5203,
+      5204
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      5203,
+      5204,
+      2621
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      122,
+      209,
+      123
+     ],
+     [
+      124,
+      210,
+      125
+     ],
+     [
+      1345,
+      1346,
+      1344
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      122,
+      123,
+      0
+     ],
+     [
+      124,
+      125,
+      0
+     ],
+     [
+      1345,
+      1344,
+      24
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      106,
+      107,
+      108,
+      0
+     ],
+     [
+      109,
+      110,
+      111,
+      2621
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      24,
+      2621
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      122,
+      123
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      122,
+      123
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      122,
+      123
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      2622,
+      24
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      122,
+      123,
+      0
+     ],
+     [
+      124,
+      125,
+      0
+     ],
+     [
+      1345,
+      1344,
+      2621
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      122,
+      123,
+      0
+     ],
+     [
+      124,
+      125,
+      0
+     ],
+     [
+      124,
+      125,
+      0
+     ],
+     [
+      1345,
+      1344,
+      24
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      4145,
+      4146,
+      4147,
+      4148
+     ],
+     [
+      2621,
+      4149,
+      4150,
+      4151,
+      4152
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      106,
+      107,
+      108
+     ],
+     [
+      5203,
+      5204,
+      109,
+      110,
+      111
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      122,
+      123
+     ],
+     [
+      0,
+      124,
+      125
+     ],
+     [
+      24,
+      1345,
+      1344
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      7877,
+      7878,
+      0,
+      0
+     ],
+     [
+      0,
+      7879,
+      7880,
+      7881,
+      7882,
+      0
+     ],
+     [
+      0,
+      7883,
+      7884,
+      7885,
+      7886,
+      0
+     ],
+     [
+      7887,
+      7888,
+      7889,
+      7890,
+      7891,
+      7892
+     ],
+     [
+      7893,
+      7894,
+      7895,
+      7896,
+      7897,
+      7898
+     ],
+     [
+      7899,
+      7900,
+      7901,
+      7902,
+      7903,
+      7904
+     ],
+     [
+      7905,
+      7906,
+      7907,
+      7908,
+      7909,
+      7910
+     ],
+     [
+      7911,
+      7912,
+      7913,
+      7914,
+      7915,
+      7916
+     ],
+     [
+      7917,
+      7918,
+      7919,
+      7920,
+      7921,
+      7922
+     ],
+     [
+      0,
+      0,
+      7923,
+      7924,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      7925,
+      7926,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      7927,
+      7928,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      7929,
+      7930,
+      0,
+      0
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      7399,
+      7400,
+      7399,
+      7400
+     ],
+     [
+      7401,
+      7402,
+      7401,
+      7402
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      1321,
+      1322,
+      1323,
+      1324
+     ],
+     [
+      0,
+      1325,
+      1326,
+      1327,
+      1328
+     ],
+     [
+      0,
+      1329,
+      1330,
+      1331,
+      1332
+     ],
+     [
+      24,
+      1333,
+      1334,
+      1335,
+      1336
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      80,
+      0,
+      0
+     ],
+     [
+      1349,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      1349,
+      2623,
+      2624
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      2623,
+      2624,
+      24
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      122,
+      123
+     ],
+     [
+      0,
+      0,
+      124,
+      125
+     ],
+     [
+      0,
+      0,
+      124,
+      125
+     ],
+     [
+      5203,
+      5204,
+      1345,
+      1344
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      3927,
+      0,
+      0
+     ],
+     [
+      3928,
+      0,
+      0
+     ],
+     [
+      3928,
+      0,
+      0
+     ],
+     [
+      3928,
+      5203,
+      5204
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      3927
+     ],
+     [
+      3928
+     ],
+     [
+      3928
+     ],
+     [
+      3928
+     ],
+     [
+      3928
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      2047
+     ],
+     [
+      2048
+     ],
+     [
+      2048
+     ],
+     [
+      2048
+     ],
+     [
+      2048
+     ],
+     [
+      2048
+     ],
+     [
+      2048
+     ],
+     [
+      2048
+     ],
+     [
+      2049
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      2622,
+      5203,
+      5204
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      122,
+      123,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      124,
+      125,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      124,
+      125,
+      0,
+      0,
+      0
+     ],
+     [
+      2625,
+      2626,
+      1345,
+      1344,
+      2622,
+      5203,
+      5204
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      106,
+      107,
+      108,
+      0
+     ],
+     [
+      2623,
+      2624,
+      24,
+      109,
+      110,
+      111,
+      2621
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      122,
+      123
+     ],
+     [
+      0,
+      122,
+      123,
+      0,
+      0,
+      124,
+      125
+     ],
+     [
+      0,
+      124,
+      125,
+      0,
+      0,
+      124,
+      125
+     ],
+     [
+      24,
+      1345,
+      1344,
+      5203,
+      5204,
+      1345,
+      1344
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      4145,
+      4146,
+      4147,
+      4148
+     ],
+     [
+      24,
+      4149,
+      4150,
+      4151,
+      4152
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      106,
+      107,
+      108
+     ],
+     [
+      2621,
+      109,
+      110,
+      111
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      1349,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      1348,
+      3173,
+      3174,
+      3174,
+      3175,
+      1348
+     ],
+     [
+      79,
+      3173,
+      3174,
+      3174,
+      3175,
+      79
+     ],
+     [
+      79,
+      3173,
+      3174,
+      3174,
+      3175,
+      79
+     ],
+     [
+      79,
+      3173,
+      3174,
+      3174,
+      3175,
+      79
+     ],
+     [
+      79,
+      3173,
+      3174,
+      3174,
+      3175,
+      79
+     ],
+     [
+      79,
+      3173,
+      3174,
+      3174,
+      3175,
+      79
+     ],
+     [
+      1349,
+      3173,
+      3174,
+      3174,
+      3175,
+      1349
+     ],
+     [
+      79,
+      0,
+      0,
+      0,
+      0,
+      79
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      79
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      122,
+      123
+     ],
+     [
+      122,
+      123,
+      0,
+      124,
+      125
+     ],
+     [
+      1345,
+      1344,
+      24,
+      1345,
+      1344
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      24,
+      2622
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      211
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      213
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      80
+     ],
+     [
+      0,
+      0,
+      0,
+      1348
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      1348
+     ],
+     [
+      0,
+      7399,
+      7400,
+      79
+     ],
+     [
+      2622,
+      7401,
+      7402,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      1349
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80,
+      0,
+      0
+     ],
+     [
+      1349,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      1348,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      79,
+      7399,
+      7400
+     ],
+     [
+      1349,
+      7401,
+      7402
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      122,
+      123
+     ],
+     [
+      0,
+      124,
+      125
+     ],
+     [
+      2621,
+      1345,
+      1344
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      122,
+      123,
+      0,
+      0,
+      122,
+      123
+     ],
+     [
+      124,
+      125,
+      0,
+      0,
+      124,
+      125
+     ],
+     [
+      1345,
+      1344,
+      5203,
+      5204,
+      1345,
+      1344
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      5203,
+      5204,
+      8
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      4970
+     ],
+     [
+      4969
+     ],
+     [
+      4969
+     ],
+     [
+      4969
+     ],
+     [
+      4969
+     ],
+     [
+      4969
+     ],
+     [
+      4968
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      2193,
+      2184,
+      0,
+      0
+     ],
+     [
+      0,
+      2193,
+      2184,
+      0
+     ],
+     [
+      0,
+      0,
+      2192,
+      0
+     ],
+     [
+      0,
+      0,
+      2192,
+      0
+     ],
+     [
+      0,
+      0,
+      2192,
+      2621
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80,
+      0
+     ],
+     [
+      1349,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      1348,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      1349,
+      24
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      1321,
+      1322,
+      1323
+     ],
+     [
+      1325,
+      1326,
+      1327
+     ],
+     [
+      1329,
+      1330,
+      1331
+     ],
+     [
+      1333,
+      1334,
+      1335
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      1321,
+      1322,
+      1323,
+      1324,
+      0,
+      0,
+      0
+     ],
+     [
+      1325,
+      1326,
+      1327,
+      1328,
+      0,
+      0,
+      0
+     ],
+     [
+      1329,
+      1330,
+      1331,
+      1332,
+      106,
+      107,
+      108
+     ],
+     [
+      1333,
+      1334,
+      1335,
+      1336,
+      109,
+      110,
+      111
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      122,
+      123
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      124,
+      125
+     ],
+     [
+      1345,
+      1344
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      122,
+      123
+     ],
+     [
+      0,
+      124,
+      125
+     ],
+     [
+      0,
+      124,
+      125
+     ],
+     [
+      2621,
+      1345,
+      1344
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      2062,
+      2063,
+      2064
+     ],
+     [
+      4145,
+      4146,
+      4147,
+      4148,
+      0,
+      0
+     ],
+     [
+      4149,
+      4150,
+      4151,
+      4152,
+      0,
+      0
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80,
+      0,
+      0
+     ],
+     [
+      1349,
+      2622,
+      0
+     ],
+     [
+      79,
+      7416,
+      0
+     ],
+     [
+      79,
+      7407,
+      7418
+     ],
+     [
+      79,
+      7407,
+      7408
+     ],
+     [
+      79,
+      7409,
+      7410
+     ],
+     [
+      1348,
+      7411,
+      7412
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      1349,
+      0,
+      0
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      106,
+      107,
+      108,
+      0
+     ],
+     [
+      2621,
+      109,
+      110,
+      111,
+      24
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      122,
+      123,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      124,
+      125,
+      0,
+      0,
+      0,
+      122,
+      123
+     ],
+     [
+      124,
+      125,
+      0,
+      0,
+      0,
+      124,
+      125
+     ],
+     [
+      1345,
+      1344,
+      2621,
+      5203,
+      5204,
+      1345,
+      1344
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      122,
+      123,
+      0
+     ],
+     [
+      124,
+      125,
+      0
+     ],
+     [
+      124,
+      125,
+      0
+     ],
+     [
+      1345,
+      1344,
+      2622
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      24,
+      2625,
+      2626
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      106,
+      107,
+      108
+     ],
+     [
+      2622,
+      109,
+      110,
+      111
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      2047
+     ],
+     [
+      0,
+      0,
+      2048
+     ],
+     [
+      0,
+      0,
+      2048
+     ],
+     [
+      3927,
+      0,
+      2048
+     ],
+     [
+      3928,
+      0,
+      2048
+     ],
+     [
+      3928,
+      0,
+      2048
+     ],
+     [
+      3928,
+      0,
+      2048
+     ],
+     [
+      3928,
+      24,
+      2049
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      3927,
+      0
+     ],
+     [
+      3928,
+      0
+     ],
+     [
+      3928,
+      0
+     ],
+     [
+      3928,
+      0
+     ],
+     [
+      3928,
+      24
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      3927
+     ],
+     [
+      0,
+      3928
+     ],
+     [
+      0,
+      3928
+     ],
+     [
+      0,
+      3928
+     ],
+     [
+      2621,
+      3928
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      3927
+     ],
+     [
+      0,
+      0,
+      0,
+      3928
+     ],
+     [
+      0,
+      0,
+      0,
+      3928
+     ],
+     [
+      2621,
+      5203,
+      5204,
+      3928
+     ]
+    ],
+    "count": 1
+   }
+  ],
+  "forest": [
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      408,
+      409
+     ]
+    ],
+    "count": 53
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      5919,
+      5920,
+      0,
+      0
+     ],
+     [
+      0,
+      5924,
+      5925,
+      5926,
+      5927,
+      0
+     ],
+     [
+      0,
+      5930,
+      5931,
+      5932,
+      5933,
+      0
+     ],
+     [
+      5935,
+      5936,
+      5937,
+      5938,
+      5939,
+      5940
+     ],
+     [
+      5941,
+      5942,
+      5943,
+      5944,
+      5945,
+      5946
+     ],
+     [
+      5947,
+      5948,
+      5949,
+      5950,
+      5951,
+      5952
+     ],
+     [
+      5953,
+      5954,
+      5955,
+      5956,
+      5957,
+      5958
+     ],
+     [
+      5959,
+      5960,
+      5961,
+      5962,
+      5963,
+      5964
+     ],
+     [
+      5965,
+      5966,
+      5967,
+      5968,
+      5969,
+      5970
+     ],
+     [
+      0,
+      0,
+      5973,
+      5974,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5979,
+      5980,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5985,
+      5986,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5991,
+      5992,
+      0,
+      0
+     ]
+    ],
+    "count": 38
+   },
+   {
+    "grid": [
+     [
+      5996
+     ],
+     [
+      6000
+     ]
+    ],
+    "count": 32
+   },
+   {
+    "grid": [
+     [
+      5999
+     ],
+     [
+      6003
+     ]
+    ],
+    "count": 19
+   },
+   {
+    "grid": [
+     [
+      5997,
+      5998
+     ],
+     [
+      6001,
+      6002
+     ]
+    ],
+    "count": 19
+   },
+   {
+    "grid": [
+     [
+      2516,
+      2517
+     ]
+    ],
+    "count": 18
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      5919,
+      5920,
+      0,
+      0
+     ],
+     [
+      0,
+      5924,
+      5925,
+      5926,
+      5927,
+      0
+     ],
+     [
+      0,
+      5930,
+      5931,
+      5932,
+      5933,
+      0
+     ],
+     [
+      5935,
+      5936,
+      5937,
+      5938,
+      5939,
+      5940
+     ],
+     [
+      5941,
+      5942,
+      5943,
+      5944,
+      5945,
+      5946
+     ],
+     [
+      5947,
+      5948,
+      5949,
+      5950,
+      5951,
+      5952
+     ],
+     [
+      5953,
+      5954,
+      5955,
+      5956,
+      5957,
+      5958
+     ],
+     [
+      5959,
+      5960,
+      5961,
+      5962,
+      5963,
+      5964
+     ],
+     [
+      5965,
+      5966,
+      5967,
+      5968,
+      5969,
+      5970
+     ],
+     [
+      0,
+      0,
+      6082,
+      6083,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6089,
+      6090,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5985,
+      5986,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5991,
+      5992,
+      0,
+      0
+     ]
+    ],
+    "count": 11
+   },
+   {
+    "grid": [
+     [
+      2634,
+      2515
+     ]
+    ],
+    "count": 10
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      402,
+      403,
+      404,
+      405,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      406,
+      407,
+      408,
+      409,
+      0,
+      0
+     ],
+     [
+      402,
+      403,
+      428,
+      429,
+      426,
+      427,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      432,
+      433,
+      430,
+      431,
+      408,
+      409
+     ]
+    ],
+    "count": 9
+   },
+   {
+    "grid": [
+     [
+      130
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      4967
+     ]
+    ],
+    "count": 8
+   },
+   {
+    "grid": [
+     [
+      2545,
+      2546,
+      2547,
+      2548
+     ],
+     [
+      2549,
+      2550,
+      2555,
+      2566
+     ]
+    ],
+    "count": 8
+   },
+   {
+    "grid": [
+     [
+      0,
+      5996
+     ],
+     [
+      2631,
+      6000
+     ]
+    ],
+    "count": 7
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      434,
+      435,
+      436,
+      437,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      438,
+      439,
+      440,
+      441,
+      408,
+      409
+     ]
+    ],
+    "count": 5
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405,
+      5999
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      6003
+     ]
+    ],
+    "count": 5
+   },
+   {
+    "grid": [
+     [
+      5999,
+      0
+     ],
+     [
+      6003,
+      2471
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      5996,
+      0
+     ],
+     [
+      6000,
+      2631
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      5999,
+      0
+     ],
+     [
+      6003,
+      2631
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      6346,
+      6347,
+      6348,
+      6349
+     ],
+     [
+      6354,
+      6355,
+      6356,
+      6357
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      6225,
+      6226,
+      0,
+      0
+     ],
+     [
+      0,
+      6230,
+      6231,
+      6232,
+      6233,
+      0
+     ],
+     [
+      0,
+      6236,
+      6237,
+      6238,
+      6239,
+      0
+     ],
+     [
+      0,
+      6242,
+      6243,
+      6244,
+      6245,
+      0
+     ],
+     [
+      0,
+      6248,
+      6249,
+      6250,
+      6251,
+      0
+     ],
+     [
+      6253,
+      6254,
+      6255,
+      6256,
+      6257,
+      6258
+     ],
+     [
+      6259,
+      6260,
+      6261,
+      6262,
+      6263,
+      6264
+     ],
+     [
+      0,
+      6266,
+      6267,
+      6268,
+      6269,
+      0
+     ],
+     [
+      0,
+      0,
+      5973,
+      5974,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5979,
+      5980,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5985,
+      5986,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5991,
+      5992,
+      0,
+      0
+     ]
+    ],
+    "count": 4
+   },
+   {
+    "grid": [
+     [
+      5996,
+      0
+     ],
+     [
+      6000,
+      2471
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      0,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      2631,
+      406,
+      407,
+      408,
+      409
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      0,
+      5996
+     ],
+     [
+      2471,
+      6000
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      5997,
+      5998,
+      0
+     ],
+     [
+      6001,
+      6002,
+      2471
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      2579,
+      2580,
+      2581,
+      2582
+     ],
+     [
+      2587,
+      2588,
+      2589,
+      2590
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      5919,
+      5920,
+      0,
+      0
+     ],
+     [
+      0,
+      5924,
+      5925,
+      5926,
+      5927,
+      0
+     ],
+     [
+      0,
+      5930,
+      5931,
+      5932,
+      5933,
+      0
+     ],
+     [
+      5935,
+      5936,
+      5937,
+      5938,
+      5939,
+      5940
+     ],
+     [
+      5941,
+      5942,
+      5943,
+      5944,
+      5945,
+      5946
+     ],
+     [
+      5947,
+      5948,
+      5949,
+      5950,
+      5951,
+      5952
+     ],
+     [
+      5953,
+      5954,
+      5955,
+      5956,
+      5957,
+      5958
+     ],
+     [
+      5959,
+      5960,
+      5961,
+      5962,
+      5963,
+      5964
+     ],
+     [
+      5965,
+      5966,
+      5967,
+      5968,
+      5969,
+      5970
+     ],
+     [
+      0,
+      0,
+      6082,
+      6083,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6089,
+      6090,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6096,
+      6097,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6103,
+      6104,
+      0,
+      0
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      5919,
+      5920,
+      0,
+      0
+     ],
+     [
+      0,
+      5924,
+      5925,
+      5926,
+      5927,
+      0
+     ],
+     [
+      0,
+      5930,
+      5931,
+      5932,
+      5933,
+      0
+     ],
+     [
+      5935,
+      5936,
+      5937,
+      5938,
+      5939,
+      5940
+     ],
+     [
+      5941,
+      5942,
+      5943,
+      5944,
+      5945,
+      5946
+     ],
+     [
+      5947,
+      5948,
+      5949,
+      5950,
+      5951,
+      5952
+     ],
+     [
+      5953,
+      5954,
+      5955,
+      5956,
+      5957,
+      5958
+     ],
+     [
+      5959,
+      5960,
+      5961,
+      5962,
+      5963,
+      5964
+     ],
+     [
+      5965,
+      5966,
+      5967,
+      5968,
+      5969,
+      5970
+     ],
+     [
+      0,
+      0,
+      5973,
+      5974,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5979,
+      5980,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6096,
+      6097,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6103,
+      6104,
+      0,
+      0
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405,
+      0
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      2631
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      0,
+      5997,
+      5998
+     ],
+     [
+      2471,
+      6001,
+      6002
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      5919
+     ],
+     [
+      0,
+      5924,
+      5925
+     ],
+     [
+      0,
+      5930,
+      5931
+     ],
+     [
+      5935,
+      5936,
+      5937
+     ],
+     [
+      5941,
+      5942,
+      5943
+     ],
+     [
+      5947,
+      5948,
+      5949
+     ],
+     [
+      5953,
+      5954,
+      5955
+     ],
+     [
+      5959,
+      5960,
+      5961
+     ],
+     [
+      5965,
+      5966,
+      5967
+     ],
+     [
+      0,
+      0,
+      5973
+     ],
+     [
+      0,
+      0,
+      5979
+     ],
+     [
+      0,
+      0,
+      5985
+     ],
+     [
+      0,
+      0,
+      5991
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      402,
+      403
+     ],
+     [
+      0,
+      0,
+      406,
+      407
+     ],
+     [
+      402,
+      403,
+      428,
+      429
+     ],
+     [
+      406,
+      407,
+      432,
+      433
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      434,
+      435,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      438,
+      439,
+      408,
+      409
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      5997,
+      5998,
+      0
+     ],
+     [
+      6001,
+      6002,
+      2631
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      0,
+      5999
+     ],
+     [
+      2471,
+      6003
+     ]
+    ],
+    "count": 3
+   },
+   {
+    "grid": [
+     [
+      6346,
+      6347,
+      6348,
+      6349
+     ],
+     [
+      6354,
+      6355,
+      6356,
+      6357
+     ],
+     [
+      6378,
+      6379,
+      6380,
+      6381
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      408,
+      409
+     ],
+     [
+      410,
+      411,
+      412,
+      413
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      0,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      418,
+      419,
+      420,
+      421
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      436,
+      437,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      440,
+      441,
+      408,
+      409
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405,
+      5996
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      6000
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      5996,
+      2579,
+      2580,
+      2581,
+      2582
+     ],
+     [
+      6000,
+      2587,
+      2588,
+      2589,
+      2590
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      5996,
+      0,
+      0
+     ],
+     [
+      6000,
+      2516,
+      2517
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      2634,
+      2515,
+      322
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      6225,
+      6226,
+      0,
+      0
+     ],
+     [
+      0,
+      6230,
+      6231,
+      6232,
+      6233,
+      0
+     ],
+     [
+      0,
+      6236,
+      6237,
+      6238,
+      6239,
+      0
+     ],
+     [
+      0,
+      6242,
+      6243,
+      6244,
+      6245,
+      0
+     ],
+     [
+      0,
+      6248,
+      6249,
+      6250,
+      6251,
+      0
+     ],
+     [
+      6253,
+      6254,
+      6255,
+      6256,
+      6257,
+      6258
+     ],
+     [
+      6259,
+      6260,
+      6261,
+      6262,
+      6263,
+      6264
+     ],
+     [
+      0,
+      6266,
+      6267,
+      6268,
+      6269,
+      0
+     ],
+     [
+      0,
+      0,
+      6082,
+      6083,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6089,
+      6090,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5985,
+      5986,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5991,
+      5992,
+      0,
+      0
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      5999
+     ],
+     [
+      2631,
+      6003
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      0,
+      0,
+      406,
+      407,
+      408,
+      409
+     ],
+     [
+      402,
+      403,
+      428,
+      429,
+      420,
+      421
+     ],
+     [
+      406,
+      407,
+      432,
+      433,
+      424,
+      425
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      406,
+      407,
+      408,
+      409
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      5999,
+      0
+     ],
+     [
+      2516,
+      2517,
+      6003,
+      2631
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      402,
+      403,
+      434,
+      435,
+      436,
+      437,
+      404,
+      405
+     ],
+     [
+      2471,
+      406,
+      407,
+      438,
+      439,
+      440,
+      441,
+      408,
+      409
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      5996
+     ],
+     [
+      2516,
+      2517,
+      6000
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      403,
+      404,
+      405,
+      0,
+      0
+     ],
+     [
+      407,
+      408,
+      409,
+      0,
+      0
+     ],
+     [
+      411,
+      426,
+      427,
+      404,
+      405
+     ],
+     [
+      415,
+      430,
+      431,
+      408,
+      409
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      1822,
+      1823
+     ],
+     [
+      1824,
+      1825
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      402,
+      403,
+      404,
+      405,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      406,
+      407,
+      408,
+      409,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      5996,
+      410,
+      411,
+      426,
+      427,
+      404,
+      405,
+      5997,
+      5998
+     ],
+     [
+      6000,
+      414,
+      415,
+      430,
+      431,
+      408,
+      409,
+      6001,
+      6002
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      408,
+      409
+     ],
+     [
+      410,
+      419,
+      420,
+      421
+     ],
+     [
+      414,
+      415,
+      424,
+      425
+     ],
+     [
+      410,
+      411,
+      412,
+      413
+     ],
+     [
+      414,
+      415,
+      416,
+      417
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      5999,
+      2545,
+      2546,
+      2547,
+      2548,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      6003,
+      2549,
+      2550,
+      2555,
+      2566,
+      406,
+      407,
+      408,
+      409
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      434,
+      435,
+      436,
+      437,
+      404,
+      405,
+      5996
+     ],
+     [
+      406,
+      407,
+      438,
+      439,
+      440,
+      441,
+      408,
+      409,
+      6000
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      402,
+      403,
+      404,
+      405,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      406,
+      407,
+      408,
+      409,
+      0,
+      0
+     ],
+     [
+      402,
+      403,
+      428,
+      429,
+      426,
+      427,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      432,
+      433,
+      430,
+      431,
+      408,
+      409
+     ],
+     [
+      418,
+      419,
+      452,
+      453,
+      450,
+      451,
+      420,
+      421
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      436,
+      437,
+      404,
+      405,
+      0
+     ],
+     [
+      406,
+      407,
+      440,
+      441,
+      408,
+      409,
+      2631
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405,
+      402
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      406
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      403,
+      404,
+      405,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      407,
+      408,
+      409,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      411,
+      412,
+      413,
+      406,
+      407,
+      408,
+      409
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      402,
+      403
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      406,
+      407
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      402,
+      403,
+      428,
+      429
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      406,
+      407,
+      432,
+      433
+     ],
+     [
+      0,
+      5999,
+      402,
+      403,
+      428,
+      429,
+      452,
+      453
+     ],
+     [
+      2471,
+      6003,
+      406,
+      407,
+      432,
+      433,
+      456,
+      457
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      402,
+      403,
+      404,
+      405,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      406,
+      407,
+      408,
+      409,
+      0,
+      0
+     ],
+     [
+      402,
+      403,
+      428,
+      429,
+      426,
+      427,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      432,
+      433,
+      430,
+      431,
+      408,
+      409
+     ],
+     [
+      410,
+      411,
+      444,
+      445,
+      442,
+      443,
+      412,
+      413
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405,
+      0,
+      0
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      0,
+      0
+     ],
+     [
+      418,
+      419,
+      426,
+      427,
+      404,
+      405
+     ],
+     [
+      422,
+      423,
+      430,
+      431,
+      408,
+      409
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      402,
+      403,
+      436,
+      437,
+      404,
+      405,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      406,
+      407,
+      440,
+      441,
+      408,
+      409,
+      0,
+      0
+     ],
+     [
+      402,
+      403,
+      428,
+      429,
+      452,
+      453,
+      426,
+      427,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      432,
+      433,
+      456,
+      457,
+      430,
+      431,
+      408,
+      409
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      436,
+      437,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      440,
+      441,
+      408,
+      409
+     ],
+     [
+      410,
+      411,
+      444,
+      445,
+      412,
+      413
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      402,
+      403,
+      404,
+      405,
+      5996,
+      406,
+      407,
+      408,
+      409
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      6000,
+      410,
+      411,
+      412,
+      413
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      402,
+      403,
+      404,
+      405,
+      5999,
+      0
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      6003,
+      2631
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      5999,
+      2518,
+      4153,
+      4154,
+      4155
+     ],
+     [
+      2516,
+      2517,
+      6003,
+      2529,
+      2530,
+      2531,
+      2532
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      6346,
+      6347,
+      6348,
+      6349,
+      6614
+     ],
+     [
+      2471,
+      6354,
+      6355,
+      6356,
+      6357,
+      6618
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      6614
+     ],
+     [
+      6618
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      6611
+     ],
+     [
+      2516,
+      2517,
+      6615
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      6616,
+      6617
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      5816,
+      5817,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5823,
+      5824,
+      5825,
+      5826,
+      0,
+      0
+     ],
+     [
+      0,
+      5830,
+      5831,
+      5832,
+      5833,
+      5834,
+      5835,
+      0
+     ],
+     [
+      0,
+      5838,
+      5839,
+      5840,
+      5841,
+      5842,
+      5843,
+      0
+     ],
+     [
+      5845,
+      5846,
+      5847,
+      5848,
+      5849,
+      5850,
+      5851,
+      5852
+     ],
+     [
+      5853,
+      5854,
+      5855,
+      5856,
+      5857,
+      5858,
+      5859,
+      5860
+     ],
+     [
+      5861,
+      5862,
+      5863,
+      5864,
+      5865,
+      5866,
+      5867,
+      5868
+     ],
+     [
+      5869,
+      5870,
+      5871,
+      5872,
+      5873,
+      5874,
+      5875,
+      5876
+     ],
+     [
+      5877,
+      5878,
+      5879,
+      5880,
+      5881,
+      5882,
+      5883,
+      5884
+     ],
+     [
+      0,
+      0,
+      0,
+      5888,
+      5889,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      5896,
+      5897,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6098,
+      6099,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6105,
+      6106,
+      0,
+      0,
+      0
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      0,
+      130
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      129
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      129
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      129
+     ],
+     [
+      402,
+      403,
+      404,
+      405,
+      129
+     ],
+     [
+      406,
+      407,
+      408,
+      409,
+      129
+     ],
+     [
+      410,
+      411,
+      412,
+      413,
+      4967
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      403,
+      404,
+      405,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      406,
+      407,
+      408,
+      409,
+      0,
+      0
+     ],
+     [
+      402,
+      403,
+      428,
+      429,
+      426,
+      427,
+      404,
+      405
+     ],
+     [
+      406,
+      407,
+      432,
+      433,
+      430,
+      431,
+      408,
+      409
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      5996,
+      0,
+      0
+     ],
+     [
+      2471,
+      6000,
+      2516,
+      2517
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      402,
+      403,
+      436,
+      437,
+      404,
+      405,
+      5997,
+      5998
+     ],
+     [
+      2471,
+      406,
+      407,
+      440,
+      441,
+      408,
+      409,
+      6001,
+      6002
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      0,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      406,
+      407,
+      408,
+      409
+     ],
+     [
+      0,
+      0,
+      402,
+      403,
+      428,
+      429,
+      412,
+      413
+     ],
+     [
+      2634,
+      2515,
+      406,
+      407,
+      432,
+      433,
+      416,
+      417
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      323,
+      324
+     ],
+     [
+      0,
+      325,
+      326
+     ],
+     [
+      0,
+      327,
+      328
+     ],
+     [
+      5996,
+      329,
+      330
+     ],
+     [
+      6000,
+      0,
+      2471
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      323,
+      324,
+      0
+     ],
+     [
+      325,
+      326,
+      0
+     ],
+     [
+      327,
+      328,
+      0
+     ],
+     [
+      329,
+      330,
+      0
+     ],
+     [
+      0,
+      5997,
+      5998
+     ],
+     [
+      2471,
+      6001,
+      6002
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      130
+     ],
+     [
+      0,
+      129
+     ],
+     [
+      0,
+      129
+     ],
+     [
+      0,
+      129
+     ],
+     [
+      0,
+      129
+     ],
+     [
+      5999,
+      129
+     ],
+     [
+      6003,
+      4967
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      402,
+      403,
+      404,
+      405
+     ],
+     [
+      0,
+      0,
+      406,
+      407,
+      408,
+      409
+     ],
+     [
+      402,
+      403,
+      428,
+      429,
+      426,
+      427
+     ],
+     [
+      406,
+      407,
+      432,
+      433,
+      430,
+      431
+     ]
+    ],
+    "count": 1
+   }
+  ],
+  "cave": [
+   {
+    "grid": [
+     [
+      106,
+      107,
+      108
+     ],
+     [
+      109,
+      110,
+      111
+     ]
+    ],
+    "count": 43
+   },
+   {
+    "grid": [
+     [
+      2625,
+      2626
+     ]
+    ],
+    "count": 34
+   },
+   {
+    "grid": [
+     [
+      2623,
+      2624
+     ]
+    ],
+    "count": 20
+   },
+   {
+    "grid": [
+     [
+      4145,
+      4146,
+      4147,
+      4148
+     ],
+     [
+      4149,
+      4150,
+      4151,
+      4152
+     ]
+    ],
+    "count": 14
+   },
+   {
+    "grid": [
+     [
+      4137,
+      4138,
+      4139,
+      4140
+     ],
+     [
+      4141,
+      4142,
+      4143,
+      4144
+     ]
+    ],
+    "count": 8
+   },
+   {
+    "grid": [
+     [
+      130
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      129
+     ],
+     [
+      4967
+     ]
+    ],
+    "count": 5
+   },
+   {
+    "grid": [
+     [
+      211
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      213
+     ]
+    ],
+    "count": 5
+   },
+   {
+    "grid": [
+     [
+      80,
+      80
+     ],
+     [
+      1348,
+      1348
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      1349,
+      1349
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      211
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      212
+     ],
+     [
+      213
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      80
+     ],
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      7399,
+      7400
+     ],
+     [
+      7401,
+      7402
+     ]
+    ],
+    "count": 2
+   },
+   {
+    "grid": [
+     [
+      0,
+      7399,
+      7400
+     ],
+     [
+      2621,
+      7401,
+      7402
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      4145,
+      4146,
+      4147,
+      4148
+     ],
+     [
+      2621,
+      4149,
+      4150,
+      4151,
+      4152
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      80,
+      80
+     ],
+     [
+      1348,
+      1348
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      79,
+      79
+     ],
+     [
+      1349,
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      3543,
+      3544
+     ],
+     [
+      3545,
+      3546,
+      3547,
+      3548
+     ],
+     [
+      3549,
+      3550,
+      3551,
+      3552
+     ],
+     [
+      3553,
+      3554,
+      3555,
+      3556
+     ],
+     [
+      3541,
+      3542,
+      3543,
+      0
+     ],
+     [
+      3545,
+      3546,
+      3547,
+      0
+     ],
+     [
+      3549,
+      3550,
+      0,
+      0
+     ],
+     [
+      3553,
+      3554,
+      0,
+      0
+     ],
+     [
+      3541,
+      0,
+      0,
+      0
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      79,
+      0
+     ],
+     [
+      1349,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      1348,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      1349,
+      2621
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      79,
+      0,
+      0,
+      0
+     ],
+     [
+      1349,
+      0,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0,
+      0
+     ],
+     [
+      1348,
+      0,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0,
+      0
+     ],
+     [
+      79,
+      106,
+      107,
+      108
+     ],
+     [
+      1349,
+      109,
+      110,
+      111
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      1348,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      1349,
+      2621
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      79,
+      0
+     ],
+     [
+      1349,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      1348,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      1349,
+      2621
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      1348,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      79,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      79,
+      0
+     ],
+     [
+      106,
+      107,
+      108,
+      79,
+      0
+     ],
+     [
+      109,
+      110,
+      111,
+      1349,
+      2621
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      79
+     ],
+     [
+      0,
+      1349
+     ],
+     [
+      0,
+      79
+     ],
+     [
+      0,
+      1348
+     ],
+     [
+      0,
+      79
+     ],
+     [
+      0,
+      79
+     ],
+     [
+      0,
+      79
+     ],
+     [
+      0,
+      79
+     ],
+     [
+      0,
+      79
+     ],
+     [
+      2622,
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      1348,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      79,
+      0
+     ],
+     [
+      1349,
+      2621
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      1348
+     ],
+     [
+      106,
+      107,
+      108,
+      79
+     ],
+     [
+      109,
+      110,
+      111,
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      1348,
+      0,
+      0
+     ],
+     [
+      79,
+      0,
+      0
+     ],
+     [
+      1349,
+      2623,
+      2624
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      1349
+     ],
+     [
+      79
+     ],
+     [
+      1348
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      79
+     ],
+     [
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      0,
+      0,
+      0,
+      1349
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      1348
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      0,
+      0,
+      0,
+      79
+     ],
+     [
+      106,
+      107,
+      108,
+      79
+     ],
+     [
+      109,
+      110,
+      111,
+      1349
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      2639,
+      2640,
+      2641,
+      2642
+     ],
+     [
+      2643,
+      2644,
+      2645,
+      2646
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      2620,
+      2622
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      4970
+     ],
+     [
+      4969
+     ],
+     [
+      4969
+     ],
+     [
+      4969
+     ],
+     [
+      4969
+     ],
+     [
+      4969
+     ],
+     [
+      4968
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      2611,
+      2612
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      106,
+      107,
+      108,
+      0
+     ],
+     [
+      109,
+      110,
+      111,
+      2622
+     ]
+    ],
+    "count": 1
+   },
+   {
+    "grid": [
+     [
+      5203,
+      5204
+     ]
+    ],
+    "count": 1
+   }
+  ]
+ },
+ "stats": {
+  "snow_width": 415,
+  "snow_height": 50,
+  "snow_enemies100": 3.81,
+  "snow_coins100": 10.13,
+  "snow_bonus100": 0.79,
+  "snow_checkpoints": 1,
+  "cave_width": 460,
+  "cave_height": 74,
+  "cave_enemies100": 5.29,
+  "cave_coins100": 15.65,
+  "cave_bonus100": 0.8,
+  "cave_checkpoints": 1,
+  "forest_width": 388,
+  "forest_height": 75,
+  "forest_enemies100": 3.62,
+  "forest_coins100": 8.93,
+  "forest_bonus100": 0.62,
+  "forest_checkpoints": 1
+ },
+ "levels_scanned": 99
+}
