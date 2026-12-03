@@ -102,11 +102,12 @@ Thumbs.db
 .directory
 *~
 
-# PCG generated output (don't commit generated levels)
-output/generated_levels/*.stl
-output/generated_levels/*.ogg
 
 # Python
-pcg/__pycache__/
-pcg/*.pyc
-pcg/.pytest_cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local copy of the SuperTux 0.7.0 game + generated levels in game/user/levels/pcg
+# (each person sets this up with setup_game.bat)
+game/
