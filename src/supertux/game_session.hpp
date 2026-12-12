@@ -15,7 +15,8 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
-
+#include "audio/sound_source.hpp"
+#include <cmath>
 #include "supertux/screen.hpp"
 #include "util/currenton.hpp"
 
@@ -183,6 +184,15 @@ private:
   float m_speed_before_pause;
 
   std::string m_levelfile;
+  std::string m_test_lead_sample;
+  bool m_test_song_loaded = false;
+  float m_test_bpm = 0.0f;
+  float m_test_loop_beats = 0.0f;
+  std::vector<float> m_test_note_beats;
+  std::vector<int> m_test_note_pitches;
+  double m_test_beat = 0.0;
+  double m_test_loop_start = 0.0;
+  std::size_t m_test_next_note = 0;
 
   // Spawnpoints
   std::vector<SpawnPoint> m_spawnpoints;

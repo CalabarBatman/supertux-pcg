@@ -15,9 +15,12 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "supertux/game_session.hpp"
-
+#include <cmath>
+#include "audio/sound_source.hpp"
 #include <cfloat>
 #include <fmt/format.h>
+#include "util/reader_document.hpp"
+#include "util/reader_mapping.hpp"
 #include <stdexcept>
 
 #include "audio/sound_manager.hpp"
@@ -745,6 +748,78 @@ GameSession::update(float dt_sec, const Controller& controller)
   /* Handle music: */
   if (m_end_sequence)
     return;
+
+
+  std::size_t m_test_next_note = 0;
+
+  if (!m_game_pause &&
+    m_levelfile.find("levels/pcg/") != std::string::npos)
+  {
+    if (!m_test_song_loaded)
+    {
+      m_test_song_loaded = true;
+
+      try
+      {
+        const auto document =
+          ReaderDocument::from_file("music/adaptive_test.song");
+        const auto song = document.get_root().get_mapping();
+
+        if (song.get("bpm", m_test_bpm) &&
+          song.get("loop-beats", m_test_loop_beats) &&
+          song.get("beats", m_test_note_beats) &&
+          song.get("pitches", m_test_note_pitches) &&
+          song.get("lead-sample", m_test_lead_sample) &&
+          m_test_bpm > 0.0f &&
+          m_test_loop_beats > 0.0f &&
+          !m_test_note_beats.empty() &&
+          m_test_note_beats.size() == m_test_note_pitches.size() &&
+          m_test_note_beats.front() >= 0.0f &&
+          m_test_note_beats.back() < m_test_loop_beats)
+        {
+          log_warning << "Loaded adaptive test song for "
+            << m_levelfile << std::endl;
+        }
+        else
+        {
+          m_test_note_beats.clear();
+          log_warning << "Invalid adaptive test song" << std::endl;
+        }
+      }
+      catch (const std::exception& error)
+      {
+        m_test_note_beats.clear();
+        log_warning << "Couldn't load adaptive test song: "
+          << error.what() << std::endl;
+      }
+    }
+
+    if (!m_test_note_beats.empty())
+    {
+      auto& sound = *SoundManager::current();
+
+      while (m_test_loop_start + m_test_note_beats[m_test_next_note]
+        <= m_test_beat)
+      {
+        const int pitch = m_test_note_pitches[m_test_next_note];
+        auto note = sound.create_sound_source(m_test_lead_sample);
+        note->set_relative(true);
+        note->set_gain(1.0f);
+        note->set_pitch(std::pow(2.0f, (pitch - 69) / 12.0f));
+        note->play();
+        sound.manage_source(std::move(note));
+
+        ++m_test_next_note;
+        if (m_test_next_note == m_test_note_beats.size())
+        {
+          m_test_next_note = 0;
+          m_test_loop_start += m_test_loop_beats;
+        }
+      }
+
+      m_test_beat += dt_sec * m_test_bpm / 60.0;
+    }
+  }
 
   bool invincible_timer_started = false;
   float max_invincible_timer_left = 0.f;
