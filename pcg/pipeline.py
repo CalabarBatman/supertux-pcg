@@ -20,7 +20,7 @@ import time
 from pcg import game
 from pcg.generators import generate_background, generate_music, generate_obstacles
 from pcg.model import GeneratedLevel, LevelParams
-from pcg.settings import LEVELSET_DIR, REPORT_DIR
+from pcg.settings import LEVELSET_DIR, REPORT_DIR, USER_DIR
 from pcg.supertux.level_writer import level_text
 from pcg.supertux.themes import THEMES
 from pcg.supertux.validate import validate
@@ -84,6 +84,11 @@ def generate(params: LevelParams, preview=True, log=print) -> GeneratedLevel:
     level = build(params, log)
 
     stem = file_stem(level.params)
+    from tools.music_generator import export_level_song
+    song_path = export_level_song(
+        level.layout, level.theme, level.params.seed, USER_DIR, stem
+    )
+    log(f"  song    : {song_path.name}")
     path = LEVELSET_DIR / f"{stem}.stl"
     path.write_text(level.stl, encoding="utf-8")
     level.path = str(path)
