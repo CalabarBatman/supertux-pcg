@@ -12,7 +12,7 @@
 	url = https://github.com/SuperTux/discord-rpc
 [submodule "external/simplesquirrel"]
 	path = external/simplesquirrel
-	url = https://github.com/SuperTux/simplesquirrel
+	url = https://github.com/SuperTux/simplesquirrel.git
 [submodule "external/shared-modules"]
 	path = external/shared-modules
 	url = https://github.com/flathub/shared-modules
