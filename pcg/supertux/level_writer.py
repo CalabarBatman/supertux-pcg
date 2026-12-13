@@ -132,35 +132,60 @@ def _objects(layout: Layout, scenery: Scenery):
 
 
 def _tilemap(solid, z, width, height, tiles):
-    return node("tilemap", prop("solid", solid), prop("z-pos", z), prop("width", width),
-                prop("height", height), ["tiles", *encode_tiles(tiles).split()])
+    values = [prop("solid", solid), prop("z-pos", z)]
+    if solid:
+        # Required by the v2 level format for solid maps.
+        values += [prop("speed", 1.0), prop("speed-y", 1.0)]
+    values += [prop("width", width), prop("height", height),
+               ["tiles", *map(str, tiles)]]  # plain list: SuperTux 0.6.3 has no RLE support
+    return node("tilemap", *values)
 
 
 # ── Level ────────────────────────────────────────────────────────────────────
 def build_level(layout: Layout, scenery: Scenery, music: Music, theme_name, name, seed=None):
     """The complete level as a document (nested lists, see sexpr.py)."""
     W, H = layout.width, layout.height
+    # Keep the runtime envelope deliberately small. The bundled game reliably
+    # renders v2 levels with one solid tilemap; generated objects remain intact.
     sector = node(
         "sector",
         prop("name", "main"),
-        node("ambient-light", prop("color", *scenery.ambient)),
-        *(sexpr.parse(text) for text in scenery.sky_nodes),
-        node("music", prop("file", music.track)),
-        _tilemap(False, -100, W, H, scenery.decor_tiles),
+        node("music", sexpr.fmt(music.track)),
         _tilemap(True, 0, W, H, paint_ground(layout, theme_name, seed)),
         *_objects(layout, scenery),
     )
     return node(
         "supertux-level",
-        prop("version", 3),
+        prop("version", 2),
         sexpr.translatable("name", name),
         prop("author", AUTHOR),
-        prop("license", LICENSE),
-        prop("target-time", max(30, W // 4)),
         sector,
     )
 
 
-def level_text(*args, **kwargs):
-    """build_level(...) as .stl text."""
-    return sexpr.write(build_level(*args, **kwargs)) + "\n"
+def _sky_text(scenery: Scenery):
+    """Background/gradient/particle blocks from the background generator, keeping
+    only blocks whose images exist in the bundled 0.6.3 game data."""
+    import re
+    from pcg.settings import GAME_DATA
+    keep = []
+    for block in scenery.sky_nodes or []:
+        imgs = re.findall(r'"(/?images/[^"]+)"', block)
+        if all((GAME_DATA / i.lstrip("/")).is_file() for i in imgs):
+            keep.append(block.rstrip())
+    r, g, b = scenery.ambient
+    keep.append(f"    (ambient-light (color {r} {g} {b}))")
+    return "\n".join(keep)
+
+
+def level_text(layout, scenery, music, theme_name, name, seed=None):
+    """build_level(...) as .stl text, with the generated background restored."""
+    text = sexpr.write(build_level(layout, scenery, music, theme_name, name, seed)) + "\n"
+    extra = _sky_text(scenery)
+    if scenery.decor_tiles and any(scenery.decor_tiles):
+        decor = sexpr.write(_tilemap(False, -100, layout.width, layout.height,
+                                     scenery.decor_tiles), 2)
+        extra += "\n" + decor
+    i = text.index("(tilemap")
+    i = text.rfind("\n", 0, i) + 1
+    return text[:i] + extra + "\n" + text[i:]

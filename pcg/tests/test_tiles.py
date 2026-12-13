@@ -29,4 +29,4 @@ def test_tileset_knows_the_snow_palette():
     ts = load_tileset()
     assert ts[14].solid and ts[11].solid      # surface and fill
     assert not ts[8].solid                     # decorative cap
-    assert ts[5400].hurts                      # spikes
+    assert ts[295].hurts                       # spikes (0.6.3 tileset)

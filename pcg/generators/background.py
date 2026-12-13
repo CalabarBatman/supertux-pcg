@@ -70,6 +70,14 @@ def mood_for(difficulty, time_of_day, theme_name):
     return "day" if difficulty < DAY_BELOW else "dusk" if difficulty < DUSK_BELOW else "night"
 
 
+_BUILTIN_SKY = {
+    "forest": {"source": "builtin-forest", "ambient": [1, 1, 1], "brightness": 1.0, "height": 30,
+               "nodes": ["    (gradient\n      (top_color 0.45 0.7 0.95)\n      (bottom_color 0.85 0.93 1)\n      (z-pos -300)\n    )",
+                         "    (background\n      (alignment \"bottom\")\n      (speed 0.3)\n      (image \"/images/background/forest/forest_para3.png\")\n      (z-pos -200)\n    )",
+                         "    (background\n      (alignment \"bottom\")\n      (speed 0.5)\n      (image \"/images/background/forest/forest_para4.png\")\n      (z-pos -150)\n    )"]},
+}
+
+
 def choose_preset(theme_name, mood, height, rng):
     usable = [p for p in load_style()["presets"][theme_name]
               if not any(s in p["source"] for s in SKIP_SOURCES)
@@ -80,6 +88,10 @@ def choose_preset(theme_name, mood, height, rng):
             break
         matching = [p for p in usable if classify_mood(p, theme_name) == fallback]
     matching = matching or usable
+    if not matching:
+        # No learned sky for this theme (e.g. forest in the bundled 0.6.3 data):
+        # fall back to a built-in sky made from images shipped with the game.
+        return dict(_BUILTIN_SKY.get(theme_name, _BUILTIN_SKY["forest"]))
     matching.sort(key=lambda p: abs(p["height"] - height))
     return rng.choice(matching[:max(3, len(matching) // 2)])
 
