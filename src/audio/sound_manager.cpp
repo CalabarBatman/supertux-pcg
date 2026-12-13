@@ -287,6 +287,28 @@ SoundManager::stop_music(float fadetime)
 }
 
 void
+SoundManager::play_music_note(const std::string& filename, float gain, float pitch)
+{
+  if (!m_music_enabled || !m_sound_enabled || m_music_volume == 0)
+    return;
+
+  try
+  {
+    auto note = intern_create_sound_source(filename);
+    note->set_relative(true);
+    note->set_volume(static_cast<float>(m_music_volume) / 100.0f);
+    note->set_gain(gain);
+    note->set_pitch(pitch);
+    note->play();
+    m_sources.push_back(std::move(note));
+  }
+  catch (const std::exception& error)
+  {
+    log_warning << "Couldn't play music note " << filename << ": " << error.what() << std::endl;
+  }
+}
+
+void
 SoundManager::set_music_volume(int volume)
 {
   m_music_volume = volume;

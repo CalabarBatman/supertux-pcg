@@ -1678,6 +1678,547 @@ def evaluate(candidate, chords, plan):
     return sum(scores[name]*weight for name,weight in weights.items())/sum(weights.values()),scores
 
 
+
+LEVEL_KITS = {
+    "snow": {
+        "composition": ("major", "mellow"),
+        "voices": {
+            "lead": ("glass_tines", .48, .003, .10, ((1, 1, 4), (2, .23, 9), (3, .17, 13), (7, .08, 32))),
+            "pad": ("chorused_keys", .70, .024, .20, ((1, 1, 2), (.995, .30, 2), (1.006, .28, 2), (2, .18, 5), (3, .09, 8))),
+            "accent": ("music_box", .32, .004, .13, ((1, 1, 7), (2, .3, 12), (4, .14, 16))),
+        },
+        "drums": ("soft_kick", "soft_rim", "light_shaker", "soft_kick", "soft_rim", "noise_riser"),
+        "gains": (.28, .22, .15, .19, .18, .07),
+    },
+    "forest": {
+        "composition": ("major", "upbeat"),
+        "voices": {
+            "glitch": ("glitch_pluck", .075, .004, .035, ((1, 1, 9), (3, .5, 16), (7, .35, 24))),
+        },
+        "drums": ("punch_kick", "clap", "closed_hat", "low_tom", "snare", "downlifter"),
+        "gains": (.35, .44, .24, .29, .32, .12),
+    },
+    "cave": {
+        "composition": ("minor", "mellow"),
+        "voices": {
+            "lead": ("stone_mallet", .38, .005, .14, ((1, 1, 6), (2.01, .19, 11), (3, .26, 12), (4.17, .11, 14))),
+            "pad": ("cavern_pulse", .90, .065, .26, ((1, 1, 1.6), (.993, .40, 1.6), (1.008, .32, 1.6), (2, .23, 4), (5, .07, 9))),
+            "accent": ("saturated_brass", .38, .010, .08, ((1, 1, 2), (2, .53, 4), (3, .28, 5), (5, .11, 9))),
+            "strings": ("bowed_strings", .46, .047, .15, ((1, 1, 2), (1.004, .45, 2), (2, .50, 4), (3, .36, 5), (4, .23, 7), (6, .12, 9))),
+        },
+        "drums": ("low_tom", "soft_rim", "closed_hat", "punch_kick", "low_tom", "downlifter"),
+        "gains": (.32, .16, .09, .32, .24, .13),
+    },
+}
+
+
+# The kick and bass share this four-bar groove. The last bar leads into the loop.
+FOREST_KICKS = ((0, 6, 10), (0, 7, 10), (0, 6, 11), (0, 6, 10, 14))
+
+
+# Each option supplies a different harmonic and rhythmic starting point.
+# Adjacent seeds cycle through the three options for the same theme.
+THEME_ARRANGEMENTS = {
+    "snow": (
+        ("C", 104, None),
+        ("F", 98, (0, 1, 5, 4)),
+        ("D", 108, (5, 3, 0, 4)),
+    ),
+    "forest": (
+        ("G", 112, None),
+        ("E", 116, (5, 3, 0, 4)),
+        ("Bb", 120, (0, 4, 1, 3)),
+    ),
+    "cave": (
+        ("A", 100, None),
+        ("D", 94, (0, 1, 5, 6)),
+        ("E", 106, (0, 3, 6, 4)),
+    ),
+}
+
+FOREST_KICK_VARIANTS = (
+    FOREST_KICKS,
+    ((0, 3, 8, 12), (0, 5, 8), (0, 3, 10, 13), (0, 5, 8, 12)),
+    ((0, 4, 8, 12), (0, 4, 10, 13), (0, 4, 8, 12), (0, 4, 8, 11, 14)),
+)
+
+SNOW_BASS_VARIANTS = (
+    (
+        ((7, 0, 3), (11, 7, 2), (14, 12, 2)),
+        ((0, 0, 3), (5, 12, 2), (8, 0, 3), (12, 7, 2), (15, 12, 1)),
+        ((0, 0, 3), (4, 7, 2), (7, 0, 2), (10, 12, 2), (14, 7, 2)),
+    ),
+    (
+        ((4, 0, 3), (10, 7, 3)),
+        ((0, 0, 4), (6, 7, 2), (10, 0, 3), (14, 12, 2)),
+        ((0, 0, 3), (5, 7, 3), (11, 12, 2)),
+    ),
+    (
+        ((2, 0, 3), (8, 12, 2), (12, 7, 3)),
+        ((2, 0, 2), (6, 12, 2), (10, 7, 2), (14, 0, 2)),
+        ((0, 0, 2), (3, 7, 2), (8, 12, 2), (11, 0, 2), (14, 7, 2)),
+    ),
+)
+
+CAVE_BASS_VARIANTS = (
+    (((0, 0, 12),), ((10, 7, 4),), ((0, 0, 12),), ((0, 0, 9), (10, 7, 4))),
+    (((2, 0, 10),), ((0, 0, 5),), ((2, 0, 6), (10, 12, 4)), ((7, 7, 7),)),
+    (((0, 0, 6), (9, 0, 5)), ((4, 7, 8),), ((0, 0, 5), (8, 12, 5)), ((0, 0, 12),)),
+)
+
+
+def forest_kick():
+    for index in range(round(.18 * SAMPLE_RATE)):
+        time = index / SAMPLE_RATE
+        cycles = 54 * time + 115 * .016 * (1 - math.exp(-time / .016))
+        envelope = min(1.0, time / .002, max(0, .18 - time) / .018)
+        body = math.sin(2 * math.pi * cycles) * math.exp(-18 * time)
+        click = math.sin(2 * math.pi * 1550 * time) * math.exp(-210 * time)
+        yield envelope * (.75 * body + .25 * click)
+
+
+def forest_bass(pitch, steps, bpm, user_dir, bass_samples):
+    key = (pitch, steps)
+    if key in bass_samples:
+        return bass_samples[key]
+
+    # Render at the final pitch, so dropping an octave cannot stretch the sample.
+    # Size the sustain for the existing 20% gameplay tempo increase.
+    duration = steps * 60 / (4 * bpm * 1.20)
+    frequency = ROOT_FREQUENCY * 2 ** ((pitch - 69) / 12)
+    filename = f"music/pcg/samples/forest_pulse_bass_{pitch}_{steps}_{bpm}.wav"
+    count = round(duration * SAMPLE_RATE)
+
+    def waveform():
+        for index in range(count):
+            time = index / SAMPLE_RATE
+            tail = (count - 1 - index) / SAMPLE_RATE
+            envelope = min(1.0, time / .023, tail / .025)
+            phase = 2 * math.pi * frequency * time
+            yield envelope * (.54 * math.sin(phase) + .22 * math.sin(phase * 2)
+                              + .15 * math.sin(phase * 3) + .09 * math.sin(phase * 5))
+
+    write_wav(user_dir / filename, waveform())
+    bass_samples[key] = filename
+    return filename
+
+
+def theme_bass_sample(theme, pitch, steps, bpm, user_dir, cache):
+    key = (pitch, steps)
+    if key in cache:
+        return cache[key]
+
+    name = "finger_bass" if theme == "snow" else "growl_bass"
+    path = f"music/pcg/samples/{theme}_{name}_{pitch}_{steps}_{bpm}.wav"
+    count = round(steps * 60 * SAMPLE_RATE / (4 * bpm * 1.20))
+    frequency = ROOT_FREQUENCY * 2 ** ((pitch - 69) / 12)
+
+    def waveform():
+        for index in range(count):
+            time = index / SAMPLE_RATE
+            tail = (count - 1 - index) / SAMPLE_RATE
+            phase = 2 * math.pi * frequency * time
+            if theme == "snow":
+                # String harmonics speak quickly and fall away into a rounded note.
+                body = .57 * math.sin(phase) + .21 * math.sin(2 * phase)
+                pluck = (.32 * math.sin(3 * phase) + .20 * math.sin(5 * phase)
+                         + .12 * math.sin(7 * phase)) * math.exp(-time * 19)
+                envelope = min(1.0, time / .007, tail / .026)
+                yield (body + pluck) * math.exp(-time * 3) * envelope
+            else:
+                # Slightly detuned saw voices beat against one another over a stable sub.
+                bloom = min(1.0, time / .16)
+                buzz = sum(
+                    math.sin(phase * detune * harmonic) * bloom ** (harmonic / 4) / harmonic
+                    for detune in (.985, 1.015)
+                    for harmonic in range(2, 8)
+                )
+                envelope = min(1.0, time / .055, tail / .075)
+                yield .77 * math.tanh(.86 * math.sin(phase) + .62 * buzz) * envelope
+
+    write_wav(user_dir / path, waveform())
+    cache[key] = path
+    return path
+
+
+def theme_voice(duration, attack, release, partials):
+    """Create a faded A4 instrument sample with independently decaying partials."""
+    count = round(duration * SAMPLE_RATE)
+    total = sum(gain for _, gain, _ in partials)
+    for index in range(count):
+        time = index / SAMPLE_RATE
+        tail = (count - 1 - index) / SAMPLE_RATE
+        envelope = min(1.0, time / attack, tail / release)
+        tone = sum(
+            gain * math.exp(-decay * time) *
+            math.sin(2 * math.pi * ROOT_FREQUENCY * ratio * time)
+            for ratio, gain, decay in partials
+        )
+        yield .8 * envelope * tone / total
+
+
+def forest_synth(role):
+    durations = {"lead": .24, "pad": .40, "accent": .18}
+    duration = durations[role]
+    count = round(duration * SAMPLE_RATE)
+    for index in range(count):
+        time = index / SAMPLE_RATE
+        tail = (count - 1 - index) / SAMPLE_RATE
+        phase = 2 * math.pi * ROOT_FREQUENCY * time
+        if role == "pad":
+            attack = .025
+            # Three detuned saws with a closing harmonic envelope.
+            tone = sum(
+                math.sin(phase * ratio * harmonic) * math.exp(-harmonic * time * 3) / harmonic
+                for ratio in (.994, 1.0, 1.007)
+                for harmonic in range(1, 9)
+            ) / 5
+        else:
+            attack = .004
+            # A fast-decaying modulation index gives each pluck a brighter attack.
+            index_depth = 3.5 if role == "lead" else 4.5
+            fm = math.sin(phase + index_depth * math.exp(-time * 29) * math.sin(phase * 2))
+            overtone = math.sin(phase * 3) * math.exp(-time * 16)
+            tone = (.68 * fm + .26 * overtone) * math.exp(-time * 5)
+        yield min(1.0, time / attack, tail / .045) * tone
+
+
+def forest_percussion(role):
+    rng = random.Random(f"forest-{role}")
+    duration = .18 if role == "rim" else .065
+    previous = 0.0
+    for index in range(round(duration * SAMPLE_RATE)):
+        time = index / SAMPLE_RATE
+        noise = rng.uniform(-1, 1)
+        bright_noise = .5 * (noise - previous)
+        previous = noise
+        if role == "rim":
+            bursts = sum(math.exp(-145 * (time - offset))
+                         for offset in (0, .011, .023) if time >= offset)
+            body = math.sin(2 * math.pi * 184 * time) * math.exp(-25 * time)
+            tone = .64 * bright_noise * bursts + .23 * body
+        else:
+            metal = math.sin(2 * math.pi * 4871 * time) * math.sin(2 * math.pi * 6581 * time)
+            tone = (.68 * bright_noise + .27 * metal) * math.exp(-53 * time)
+        yield min(1.0, max(0, duration - time) / .012) * tone
+
+
+def snow_tine_voice(duration, attack, release, partials):
+    for index, warm_body in enumerate(theme_voice(duration, attack, release, partials)):
+        time = index / SAMPLE_RATE
+        phase = 2 * math.pi * ROOT_FREQUENCY * time
+        # A bright metallic strike decays faster than the warm, beating lower tones.
+        strike = math.sin(phase + 5.1 * math.exp(-time * 32) * math.sin(phase * 2.005))
+        sparkle = math.sin(phase * 6.97) * math.exp(-time * 49)
+        chorus = .5 * (math.sin(phase * .994) + math.sin(phase * 1.007))
+        envelope = min(1.0, time / attack, max(0, duration - time) / release)
+        yield (.32 * warm_body + envelope * (
+            .40 * strike * math.exp(-time * 8) + .15 * sparkle
+            + .19 * chorus * math.exp(-time * 4)
+        ))
+
+
+def cave_brass_voice(duration, attack, release, partials):
+    for index, body in enumerate(theme_voice(duration, attack, release, partials)):
+        time = index / SAMPLE_RATE
+        phase = 2 * math.pi * ROOT_FREQUENCY * time
+        # The swell opens the upper harmonics before the sound cuts away.
+        bloom = min(1.0, time / .085) * math.exp(-time * 3.5)
+        buzz = sum(
+            math.sin(phase * detune * harmonic) * bloom ** (harmonic / 3) / harmonic
+            for detune in (.992, 1.008)
+            for harmonic in range(2, 10)
+        )
+        envelope = min(1.0, time / attack, max(0, duration - time) / release)
+        yield .77 * math.tanh(1.6 * body + 1.3 * buzz) * envelope
+
+
+def cave_room(waveform):
+    # Short, diffuse reflections add space without a rhythmic echo.
+    dry = list(waveform)
+    taps = [(round(SAMPLE_RATE * seconds), gain) for seconds, gain in
+            ((.029, .19), (.047, -.12), (.071, .09), (.109, .06), (.157, -.04))]
+    wet = [0.0] * (len(dry) + taps[-1][0])
+    for index, sample in enumerate(dry):
+        wet[index] += .70 * sample
+        for delay, gain in taps:
+            wet[index + delay] += gain * sample
+    return wet
+
+
+def export_theme_samples(theme, kit, user_dir):
+    sample_dir = user_dir / "music" / "pcg" / "samples"
+    sample_dir.mkdir(parents=True, exist_ok=True)
+    samples = {}
+    for role, (name, *voice) in kit["voices"].items():
+        filename = f"{theme}_{name}.wav"
+        waveform = theme_voice(*voice)
+        if theme == "snow" and role == "lead":
+            waveform = snow_tine_voice(*voice)
+        elif theme == "cave" and role in ("lead", "strings", "accent"):
+            filename = f"{theme}_{name}_room.wav"
+            if role == "accent":
+                waveform = cave_brass_voice(*voice)
+            waveform = cave_room(waveform)
+        write_wav(sample_dir / filename, waveform)
+        samples[role] = f"music/pcg/samples/{filename}"
+
+    if theme == "forest":
+        for role, name in (("lead", "fm_pluck"), ("pad", "detuned_saws"), ("accent", "fm_answer")):
+            filename = f"forest_{name}.wav"
+            write_wav(sample_dir / filename, forest_synth(role))
+            samples[role] = f"music/pcg/samples/{filename}"
+
+    roles = ("kick", "rim", "hat", "punch", "snare", "effect")
+    for role, name in zip(roles, kit["drums"]):
+        category = "effects" if role == "effect" else "percussion"
+        filename = f"{theme}_{role}.wav"
+        if theme == "forest" and role == "kick":
+            filename = "forest_click_kick.wav"
+            write_wav(sample_dir / filename, forest_kick())
+        elif theme == "forest" and role in ("rim", "hat"):
+            filename = f"forest_crisp_{role}.wav"
+            write_wav(sample_dir / filename, forest_percussion(role))
+        else:
+            waveform = load_sound(SOUND_FOLDER / category / f"{name}.wav")
+            if theme == "cave" and role in ("kick", "snare"):
+                filename = f"cave_room_{role}.wav"
+                waveform = cave_room(waveform)
+            write_wav(sample_dir / filename, waveform)
+        samples[role] = f"music/pcg/samples/{filename}"
+    return samples
+
+
+def level_music_profile(layout, bar_count):
+    first = layout.spawn[0]
+    span = max(1, layout.finish_x - first)
+    hazards = [enemy.x for enemy in layout.enemies] + [x for x, _ in layout.spikes]
+    profile = []
+    for bar in range(bar_count):
+        left = first + span * bar / bar_count
+        right = first + span * (bar + 1) / bar_count
+        # Use the densest local window in each stretch, like the runtime check.
+        peak = max(
+            (sum(x - 2 <= hazard <= x + 12 for hazard in hazards)
+             for x in range(math.floor(left), math.ceil(right))),
+            default=0,
+        )
+        profile.append(min(1.0, 0.20 + 0.15 * peak))
+    return profile
+
+
+def arrange_snow_bar(note, bass_note, bar, chord, root, index, intensity, drum_gains, variation):
+    rests = bar["rest_windows"]
+    quiet_opening = index < (2, 3, 1)[variation] and intensity < .5
+
+    for step, pitch, _ in bar["melody"]:
+        if variation == 1 and index % 4 == 1:
+            note(step, pitch, "accent", .24)
+        else:
+            note(step, pitch, "lead", .35)
+        if step % 8 == 0:
+            note(step, pitch + 12, "accent", .10, 1)
+
+    # Bright octave answers and a dry rim give Snow a crisp identity from bar one.
+    bell_pitch = 72 + (root - 72) % 12
+    bell_steps = ((2, 6), (4, 12), (3, 9))[variation]
+    for step, pitch in zip(bell_steps, (bell_pitch, bell_pitch + 7)):
+        if not in_rest(step, rests):
+            note(step, pitch, "accent", .25 if index % 2 == 0 else .17)
+    if quiet_opening:
+        note(4, 69, "rim", .19)
+
+    # Offbeat chord pushes and a soft backbeat give Snow a steady pop pocket.
+    chord_steps = ((0, 6, 10), (0, 8), (2, 6, 14))[variation]
+    for step in chord_steps if not quiet_opening else chord_steps[:2]:
+        if not in_rest(step, rests):
+            for pitch in chord:
+                note(step, pitch, "pad", .10 if step == 0 else .07)
+
+    bass_root = 43 + (root - 43) % 12
+    bassline = SNOW_BASS_VARIANTS[variation][0 if quiet_opening else 1 + index % 2]
+    for step, interval, steps in bassline:
+        if not in_rest(step, rests):
+            steps = min(steps, next_rest_boundary(bar, step) - step)
+            bass_note(step, bass_root + interval, steps, .42 if interval == 0 else .32)
+
+    if not quiet_opening:
+        kick_steps = ((0, 8, 10), (0, 7, 10), (0, 6, 8, 14))[variation]
+        for role, steps in (("kick", kick_steps), ("rim", (4, 12)), ("hat", (2, 6, 10, 14))):
+            for step in steps:
+                if not in_rest(step, rests):
+                    note(step, 69, role, drum_gains[role])
+        if index % 2 == 1 and not in_rest(14, rests):
+            note(14, chord[-1] + 12, "accent", .10)
+
+    for step, role in ((8, "punch"), (12, "snare")):
+        if not in_rest(step, rests):
+            note(step, 69, role, drum_gains[role], 1)
+
+
+def arrange_cave_bar(note, bass_note, bar, chord, root, index, intensity, drum_gains, variation):
+    rests = bar["rest_windows"]
+    bass_root = 37 + (root - 37) % 12
+    note(0, bass_root + 12, "pad", .23)
+
+    # Establish the brass silhouette in the base music, with room between calls.
+    phrase_bar = index % 4
+    if phrase_bar == 0:
+        note(0, bass_root + 12, "accent", .57)
+        if not in_rest(6, rests):
+            note(6, bass_root + 19, "accent", .34)
+    elif phrase_bar == 2 and not in_rest(11, rests):
+        note(11, bass_root + 12, "accent", .47)
+
+    # Alternate a low mallet call with a string reply.
+    mallet_bars = ((0, 2), (0, 1), (1, 3))[variation]
+    if phrase_bar in mallet_bars:
+        melody = bar["melody"]
+        steps = (0, 6) if phrase_bar == 0 else (2, 7)
+        for step, (_, pitch, _) in zip(steps, melody):
+            if not in_rest(step, rests):
+                note(step, 53 + (pitch - 53) % 12, "lead", .34)
+    else:
+        steps = (8, 12) if phrase_bar == 1 else (6, 8, 12)
+        for step, pitch in zip(steps, reversed(chord)):
+            if not in_rest(step, rests):
+                note(step, pitch, "strings", .18)
+
+    # Vary the gaps between growls without losing the long, swelling tone.
+    bassline = CAVE_BASS_VARIANTS[variation][phrase_bar]
+    for step, interval, steps in bassline:
+        bass_note(step, bass_root + interval, steps, .50 if step == 0 else .36)
+    if phrase_bar == 1 and intensity >= .5 and bassline[0][0] >= 8:
+        bass_note(0, bass_root, 7, .40)
+    if not in_rest(13, rests):
+        bass_note(13, bass_root, 3, .39, 1)
+
+    kick_steps = ((0,), (0, 11)) if variation == 0 else (
+        ((2,), (2, 10)) if variation == 1 else ((0, 8), (0, 7, 12))
+    )
+    for step in kick_steps[phrase_bar // 2]:
+        if not in_rest(step, rests):
+            note(step, 69, "kick", drum_gains["kick"])
+    if phrase_bar in (1, 3) and not in_rest(8, rests):
+        note(8, 69, "rim", drum_gains["rim"])
+
+    for step, role in ((0, "punch"), (10, "punch"), (14, "snare")):
+        if not in_rest(step, rests):
+            note(step, 69, role, drum_gains[role], 1)
+    for step in (4, 10):
+        if not in_rest(step, rests):
+            note(step, bass_root + 12, "accent", .32, 1)
+
+
+def export_level_song(layout, theme, seed, user_dir, stem):
+    kit = LEVEL_KITS[theme]
+    mode, style = kit["composition"]
+    arrangements = THEME_ARRANGEMENTS[theme]
+    variation = seed % len(arrangements)
+    key, bpm, progression = arrangements[variation]
+    rng = random.Random(seed)
+    scale = build_scale(key, mode)
+    chords = build_chords(scale)
+    signature = create_signature(rng)
+    progressions = choose_progressions(rng, mode)
+    if progression is not None:
+        progressions["intro"] = progressions["verse"] = progression
+        progressions["chorus"] = progression[2:] + progression[:2]
+    plan = make_bar_plan(progressions)
+    profile = level_music_profile(layout, len(plan))
+    for info, intensity in zip(plan, profile):
+        info.update(intensity=intensity, song_style=style, signature=signature,
+                    scale=scale, signature_bar=info["local_bar"] % 4 == 0,
+                    sustained_lead=False, long_bass=theme == "cave")
+
+    _, winner = evolve_music(rng, scale, chords, plan, style)
+    create_sound_bank()
+    samples = export_theme_samples(theme, kit, user_dir)
+    drum_gains = dict(zip(("kick", "rim", "hat", "punch", "snare", "effect"), kit["gains"]))
+    bass_samples = {}
+    events = []
+    for index, (bar, info) in enumerate(zip(winner, plan)):
+        start = index * 4
+
+        def note(step, pitch, role, gain, high=0):
+            events.append((start + step / 4, pitch, samples[role], gain, high))
+
+        chord_notes = chords[info["degree"]]
+        chord = voiced_chord(chord_notes, bar["voicing"])
+        root = chord_notes[0]
+        if theme in ("snow", "cave"):
+            arrange_bar = arrange_snow_bar if theme == "snow" else arrange_cave_bar
+            def bass_note(step, pitch, steps, gain, layer=0):
+                sample = theme_bass_sample(theme, pitch, steps, bpm, user_dir, bass_samples)
+                events.append((start + step / 4, 69, sample, gain, layer))
+
+            arrange_bar(note, bass_note, bar, chord, root, index, info["intensity"], drum_gains, variation)
+            note(0, 69, "effect", drum_gains["effect"], 2)
+            continue
+
+        rests = bar["rest_windows"]
+        melody = bar["melody"]
+        for index_in_bar, (step, pitch, _) in enumerate(melody):
+            if variation == 1 and index % 4 in (1, 3):
+                note(step, pitch, "accent", .23)
+            else:
+                note(step, pitch, "lead", .29)
+            if step % 4 == 0:
+                next_attack = melody[index_in_bar + 1][0] if index_in_bar + 1 < len(melody) else 16
+                if step + 2 < min(next_attack, next_rest_boundary(bar, step)):
+                    note(step + 2, pitch + 12, "accent", .09)
+
+        for step, _, note_index in bar["chord_events"]:
+            if note_index == -1:
+                for offset, pitch in enumerate(chord):
+                    if step + offset < next_rest_boundary(bar, step):
+                        note(step + offset, pitch, "pad", .075)
+            else:
+                note(step, chord[note_index % len(chord)] + 12, "pad", .075)
+
+        kicks = FOREST_KICK_VARIANTS[variation][index % 4]
+        for step, next_kick in zip(kicks, kicks[1:] + (16,)):
+            note(step, 69, "kick", drum_gains["kick"])
+            # Leave the kick a sixteenth on its own, then hold the bass.
+            bass_step = step + 1
+            steps = next_kick - bass_step
+            pitch = 34 + (root - 34) % 12
+            if index % 4 == 3 and step == kicks[-1]:
+                pitch = 34 + (root + 7 - 34) % 12
+            sample = forest_bass(pitch, steps, bpm, user_dir, bass_samples)
+            events.append((start + bass_step / 4, 69, sample, .30, 0))
+
+        for step in (4, 12):
+            note(step, 69, "rim", drum_gains["rim"])
+        hat_steps = ((2, 6, 10, 14), (1, 5, 9, 13), (2, 4, 6, 10, 12, 14))[variation]
+        hats = bar["drums"]["hat"].union(hat_steps)
+        for step in sorted(hats):
+            if not in_rest(step, rests):
+                note(step, 69, "hat", drum_gains["hat"] * (.65 if step % 4 else .45))
+
+        if index % 2 == 1:
+            for step, pitch in ((12, chord[-1]), (13, chord[-1]), (15, chord[0] + 12)):
+                if not in_rest(step, rests):
+                    note(step, pitch + 12, "glitch", .17, 1)
+            if not in_rest(14, rests):
+                note(14, 69, "rim", .31, 1)
+        for step, role in ((3, "punch"), (9, "punch"), (15, "hat")):
+            if not in_rest(step, rests):
+                note(step, 69, role, drum_gains[role], 1)
+        note(0, 69, "effect", drum_gains["effect"], 2)
+
+    events.sort(key=lambda event: event[0])
+    fields = ("beats", "pitches", "samples", "gains", "layers")
+    rows = ["(adaptive-song", f"  (bpm {bpm})", f"  (bars {len(plan)})",
+            f"  (start-column {layout.spawn[0]})", f"  (finish-column {layout.finish_x})"]
+    for field, values in zip(fields, zip(*events)):
+        rows.append(f"  ({field} " + " ".join(json.dumps(value) for value in values) + ")")
+    rows.append(")")
+    song_path = user_dir / "music" / "pcg" / f"{stem}.song"
+    song_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    return song_path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generations", type=int, default=GENERATIONS)
@@ -1763,70 +2304,70 @@ def main():
     OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
     filename = f"{key.replace('#', '_sharp')}_{mode}_{bpm}_{seed}_{song_style}_{effects}"
     if args.export_events:
-      events = []
+        events = []
 
 
-    for bar_index, bar in enumerate(winner):
-        for step, pitch, duration in bar["melody"]:
-            events.append({
-                "beat": bar_index * 4 + step / 4,
-                "duration_beats": duration / 4,
-                "pitch": pitch,
-                "instrument": "melody",
-            })
+        for bar_index, bar in enumerate(winner):
+            for step, pitch, duration in bar["melody"]:
+                events.append({
+                    "beat": bar_index * 4 + step / 4,
+                    "duration_beats": duration / 4,
+                    "pitch": pitch,
+                    "instrument": "melody",
+                })
 
-    song = {
-        "bpm": bpm,
-        "loop_beats": len(winner) * 4,
-        "events": sorted(events, key=lambda event: event["beat"]),
-    }
+        song = {
+            "bpm": bpm,
+            "loop_beats": len(winner) * 4,
+            "events": sorted(events, key=lambda event: event["beat"]),
+        }
 
-    output = OUTPUT_FOLDER / f"song_{filename}.json"
-    output.write_text(json.dumps(song, indent=2), encoding="utf-8")
-    print(f"Saved song events to {output}")
-
-
-    song_path = SCRIPT_FOLDER.parent / "data" / "music" / "adaptive_test.song"
-    song_path.parent.mkdir(parents=True, exist_ok=True)
-
-    beats = " ".join(str(event["beat"]) for event in song["events"])
-    pitches = " ".join(str(event["pitch"]) for event in song["events"])
+        output = OUTPUT_FOLDER / f"song_{filename}.json"
+        output.write_text(json.dumps(song, indent=2), encoding="utf-8")
+        print(f"Saved song events to {output}")
 
 
-    lead_name = instrument_names["melody"]
-    lead_path = f"sounds/pcg/{lead_name}_a4.wav"
-    lead_output = SCRIPT_FOLDER.parent / "data" / lead_path
-    lead_output.parent.mkdir(parents=True, exist_ok=True)
+        song_path = SCRIPT_FOLDER.parent / "data" / "music" / "adaptive_test.song"
+        song_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Make a short, softly faded note from the selected A4 waveform.
-    duration = 0.12
-    attack = 0.015
-    release = 0.025
-    sample_count = round(duration * SAMPLE_RATE)
-
-    write_wav(
-        lead_output,
-        (
-            sample * min(1.0, t / attack, (duration - t) / release)
-            for i, sample in enumerate(sounds["melody"][:sample_count])
-            for t in [i / SAMPLE_RATE]
-        ),
-    )
-
-    song_path.write_text(
-        f"(adaptive-song\n"
-        f"  (bpm {song['bpm']})\n"
-        f"  (loop-beats {song['loop_beats']})\n"
-        f'  (lead-sample "{lead_path}")\n'
-        f"  (beats {beats})\n"
-        f"  (pitches {pitches})\n"
-        f")\n",
-        encoding="utf-8",
-    )
-    print(f"Saved SuperTux song to {song_path}")
+        beats = " ".join(str(event["beat"]) for event in song["events"])
+        pitches = " ".join(str(event["pitch"]) for event in song["events"])
 
 
-    return
+        lead_name = instrument_names["melody"]
+        lead_path = f"sounds/pcg/{lead_name}_a4.wav"
+        lead_output = SCRIPT_FOLDER.parent / "data" / lead_path
+        lead_output.parent.mkdir(parents=True, exist_ok=True)
+
+        # Make a short, softly faded note from the selected A4 waveform.
+        duration = 0.12
+        attack = 0.015
+        release = 0.025
+        sample_count = round(duration * SAMPLE_RATE)
+
+        write_wav(
+            lead_output,
+            (
+                sample * min(1.0, t / attack, (duration - t) / release)
+                for i, sample in enumerate(sounds["melody"][:sample_count])
+                for t in [i / SAMPLE_RATE]
+            ),
+        )
+
+        song_path.write_text(
+            f"(adaptive-song\n"
+            f"  (bpm {song['bpm']})\n"
+            f"  (loop-beats {song['loop_beats']})\n"
+            f'  (lead-sample "{lead_path}")\n'
+            f"  (beats {beats})\n"
+            f"  (pitches {pitches})\n"
+            f")\n",
+            encoding="utf-8",
+        )
+        print(f"Saved SuperTux song to {song_path}")
+
+
+        return
     metadata = {
         "key": key, "mode": mode, "bpm": bpm, "seed": seed,
         "song_style": song_style, "effects": effects, "intensity": energy,

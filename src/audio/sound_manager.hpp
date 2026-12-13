@@ -83,6 +83,7 @@ public:
   void resume_music(float fadetime = 0);
   void stop_music(float fadetime = 0);
   void set_music_volume(int volume);
+  void play_music_note(const std::string& filename, float gain, float pitch);
 
   void pause_sounds();
   void resume_sounds();

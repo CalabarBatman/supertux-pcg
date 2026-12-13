@@ -15,7 +15,6 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
-#include "audio/sound_source.hpp"
 #include <cmath>
 #include "supertux/screen.hpp"
 #include "util/currenton.hpp"
@@ -184,15 +183,25 @@ private:
   float m_speed_before_pause;
 
   std::string m_levelfile;
-  std::string m_test_lead_sample;
-  bool m_test_song_loaded = false;
-  float m_test_bpm = 0.0f;
-  float m_test_loop_beats = 0.0f;
-  std::vector<float> m_test_note_beats;
-  std::vector<int> m_test_note_pitches;
-  double m_test_beat = 0.0;
-  double m_test_loop_start = 0.0;
-  std::size_t m_test_next_note = 0;
+  bool m_adaptive_song_checked = false;
+  float m_song_bpm = 0.0f;
+  int m_song_bars = 0;
+  int m_song_start_column = 0;
+  int m_song_finish_column = 0;
+  std::vector<float> m_song_note_beats;
+  std::vector<int> m_song_note_pitches;
+  std::vector<std::string> m_song_note_samples;
+  std::vector<float> m_song_note_gains;
+  std::vector<int> m_song_note_layers;
+  int m_song_bar = -1;
+  std::size_t m_song_next_note = 0;
+  double m_song_bar_beat = 0.0;
+  float m_song_smoothed_speed = 0.0f;
+  float m_song_tempo_scale = 1.0f;
+  bool m_song_high = false;
+  bool m_song_transition = false;
+
+  void update_adaptive_music(float dt_sec, const Player& player);
 
   // Spawnpoints
   std::vector<SpawnPoint> m_spawnpoints;

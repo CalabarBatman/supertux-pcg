@@ -15,8 +15,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "supertux/game_session.hpp"
+#include <algorithm>
 #include <cmath>
-#include "audio/sound_source.hpp"
+#include <physfs.h>
 #include <cfloat>
 #include <fmt/format.h>
 #include "util/reader_document.hpp"
@@ -24,6 +25,7 @@
 #include <stdexcept>
 
 #include "audio/sound_manager.hpp"
+#include "badguy/badguy.hpp"
 #include "control/input_manager.hpp"
 #include "editor/editor.hpp"
 #include "gui/menu_manager.hpp"
@@ -37,6 +39,7 @@
 #include "object/player.hpp"
 #include "object/spawnpoint.hpp"
 #include "object/textscroller.hpp"
+#include "object/tilemap.hpp"
 #include "sdk/integration.hpp"
 #include "squirrel/squirrel_virtual_machine.hpp"
 #include "supertux/constants.hpp"
@@ -54,6 +57,7 @@
 #include "supertux/sector.hpp"
 #include "supertux/shrinkfade.hpp"
 #include "util/file_system.hpp"
+#include "util/log.hpp"
 #include "video/compositor.hpp"
 #include "video/drawing_context.hpp"
 #include "video/surface.hpp"
@@ -593,6 +597,162 @@ GameSession::leave()
 }
 
 void
+GameSession::update_adaptive_music(float dt_sec, const Player& player)
+{
+  if (!m_adaptive_song_checked)
+  {
+    m_adaptive_song_checked = true;
+    const auto filename = FileSystem::basename(m_levelfile);
+    if (m_levelfile.find("levels/pcg/") == std::string::npos ||
+        filename.size() < 5 || filename.substr(filename.size() - 4) != ".stl")
+      return;
+
+    const auto path = "music/pcg/" + filename.substr(0, filename.size() - 4) + ".song";
+    if (!PHYSFS_exists(path.c_str()))
+      return;
+
+    try
+    {
+      const auto doc = ReaderDocument::from_file(path);
+      const auto root = doc.get_root();
+      const auto song = root.get_mapping();
+      if (root.get_name() != "adaptive-song" ||
+          !song.get("bpm", m_song_bpm) || !std::isfinite(m_song_bpm) ||
+          m_song_bpm <= 0 || m_song_bpm > 300 ||
+          !song.get("bars", m_song_bars) || m_song_bars <= 0 ||
+          !song.get("start-column", m_song_start_column) ||
+          !song.get("finish-column", m_song_finish_column) ||
+          m_song_finish_column <= m_song_start_column ||
+          !song.get("beats", m_song_note_beats) ||
+          !song.get("pitches", m_song_note_pitches) ||
+          !song.get("samples", m_song_note_samples) ||
+          !song.get("gains", m_song_note_gains) ||
+          !song.get("layers", m_song_note_layers))
+        throw std::runtime_error("invalid song fields");
+
+      const auto count = m_song_note_beats.size();
+      if (!count || count != m_song_note_pitches.size() ||
+          count != m_song_note_samples.size() || count != m_song_note_gains.size() ||
+          count != m_song_note_layers.size() ||
+          !std::is_sorted(m_song_note_beats.begin(), m_song_note_beats.end()))
+        throw std::runtime_error("invalid song event list");
+
+      for (std::size_t i = 0; i < count; ++i)
+      {
+        if (!std::isfinite(m_song_note_beats[i]) || m_song_note_beats[i] < 0 ||
+            m_song_note_beats[i] >= 4.0 * m_song_bars ||
+            m_song_note_pitches[i] < 0 || m_song_note_pitches[i] > 127 ||
+            !std::isfinite(m_song_note_gains[i]) || m_song_note_gains[i] < 0 ||
+            m_song_note_gains[i] > 1 || m_song_note_layers[i] < 0 ||
+            m_song_note_layers[i] > 2)
+          throw std::runtime_error("invalid song event");
+      }
+      log_info << "Loaded adaptive song " << path << std::endl;
+    }
+    catch (const std::exception& error)
+    {
+      m_song_note_beats.clear();
+      log_warning << "Couldn't load " << path << ": " << error.what() << std::endl;
+    }
+  }
+
+  if (m_song_note_beats.empty())
+    return;
+
+  auto& sound = *SoundManager::current();
+  if (!sound.get_current_music().empty())
+    sound.stop_music();
+
+  constexpr float tile_size = 32.0f;
+  constexpr int bars_per_zone = 4;
+  const float tux_x = player.get_pos().x;
+  const float left = tux_x - 2 * tile_size;
+  const float right = tux_x + 12 * tile_size;
+  int hazards = 0;
+  for (auto& enemy : m_currentsector->get_objects_by_type<BadGuy>())
+  {
+    const float x = enemy.get_pos().x;
+    if (enemy.is_active() && x >= left && x <= right)
+      ++hazards;
+  }
+  for (auto& tilemap : m_currentsector->get_objects_by_type<TileMap>())
+  {
+    if (!tilemap.is_solid())
+      continue;
+    const float origin = tilemap.get_tile_position(0, 0).x;
+    const int first = std::max(0, static_cast<int>(std::floor((left - origin) / tile_size)));
+    const int last = std::min(tilemap.get_width() - 1,
+      static_cast<int>(std::floor((right - origin) / tile_size)));
+    for (int x = first; x <= last; ++x)
+      for (int y = 0; y < tilemap.get_height(); ++y)
+        if (tilemap.get_tile_id(x, y) == 5400)
+          ++hazards;
+  }
+
+  const bool high = hazards >= 3;
+
+  // Use horizontal motion for tempo; the hazard count still cues the layers.
+  constexpr float walk_speed = 100.0f;
+  constexpr float run_speed = 320.0f;
+  constexpr float speed_response_seconds = 0.25f;
+  const float speed = std::min(std::abs(player.get_velocity().x), run_speed);
+  const float response = 1.0f - std::exp(-dt_sec / speed_response_seconds);
+  m_song_smoothed_speed += (speed - m_song_smoothed_speed) * response;
+
+  const float running = std::clamp(
+    (m_song_smoothed_speed - walk_speed) / (run_speed - walk_speed), 0.0f, 1.0f);
+  const float target_tempo = 1.0f + 0.20f * running;
+  m_song_tempo_scale += std::clamp(target_tempo - m_song_tempo_scale,
+                                  -0.10f * dt_sec, 0.40f * dt_sec);
+
+  const float progress = std::clamp((tux_x / tile_size - m_song_start_column) /
+    (m_song_finish_column - m_song_start_column), 0.0f, 1.0f);
+  const int layout_bar = std::min(m_song_bars - 1, static_cast<int>(progress * m_song_bars));
+  const int zone_first = layout_bar / bars_per_zone * bars_per_zone;
+  const int zone_end = zone_first + std::min(bars_per_zone, m_song_bars - zone_first);
+
+  m_song_bar_beat += dt_sec * m_song_bpm * m_song_tempo_scale / 60.0;
+  for (;;)
+  {
+    if (m_song_bar < 0)
+    {
+      m_song_bar = zone_first;
+      m_song_transition = high && !m_song_high;
+      m_song_high = high;
+      const auto first = std::lower_bound(m_song_note_beats.begin(),
+        m_song_note_beats.end(), 4.0 * m_song_bar);
+      m_song_next_note = first - m_song_note_beats.begin();
+    }
+
+    const double bar_start = 4.0 * m_song_bar;
+    while (m_song_next_note < m_song_note_beats.size() &&
+           m_song_note_beats[m_song_next_note] < bar_start + 4.0 &&
+           m_song_note_beats[m_song_next_note] <= bar_start + m_song_bar_beat)
+    {
+      const auto i = m_song_next_note++;
+      const int layer = m_song_note_layers[i];
+      if (layer == 0 || (layer == 1 && m_song_high) || (layer == 2 && m_song_transition))
+      {
+        sound.play_music_note(m_song_note_samples[i], m_song_note_gains[i],
+                              std::pow(2.0f, (m_song_note_pitches[i] - 69) / 12.0f));
+      }
+    }
+    if (m_song_bar_beat < 4.0)
+      break;
+
+    m_song_bar_beat -= 4.0;
+    ++m_song_bar;
+    if (m_song_bar <= zone_first || m_song_bar >= zone_end)
+      m_song_bar = zone_first;
+    m_song_transition = high && !m_song_high;
+    m_song_high = high;
+    const auto first = std::lower_bound(m_song_note_beats.begin(),
+      m_song_note_beats.end(), 4.0 * m_song_bar);
+    m_song_next_note = first - m_song_note_beats.begin();
+  }
+}
+
+void
 GameSession::update(float dt_sec, const Controller& controller)
 {
   // Set active flag.
@@ -750,77 +910,6 @@ GameSession::update(float dt_sec, const Controller& controller)
     return;
 
 
-  std::size_t m_test_next_note = 0;
-
-  if (!m_game_pause &&
-    m_levelfile.find("levels/pcg/") != std::string::npos)
-  {
-    if (!m_test_song_loaded)
-    {
-      m_test_song_loaded = true;
-
-      try
-      {
-        const auto document =
-          ReaderDocument::from_file("music/adaptive_test.song");
-        const auto song = document.get_root().get_mapping();
-
-        if (song.get("bpm", m_test_bpm) &&
-          song.get("loop-beats", m_test_loop_beats) &&
-          song.get("beats", m_test_note_beats) &&
-          song.get("pitches", m_test_note_pitches) &&
-          song.get("lead-sample", m_test_lead_sample) &&
-          m_test_bpm > 0.0f &&
-          m_test_loop_beats > 0.0f &&
-          !m_test_note_beats.empty() &&
-          m_test_note_beats.size() == m_test_note_pitches.size() &&
-          m_test_note_beats.front() >= 0.0f &&
-          m_test_note_beats.back() < m_test_loop_beats)
-        {
-          log_warning << "Loaded adaptive test song for "
-            << m_levelfile << std::endl;
-        }
-        else
-        {
-          m_test_note_beats.clear();
-          log_warning << "Invalid adaptive test song" << std::endl;
-        }
-      }
-      catch (const std::exception& error)
-      {
-        m_test_note_beats.clear();
-        log_warning << "Couldn't load adaptive test song: "
-          << error.what() << std::endl;
-      }
-    }
-
-    if (!m_test_note_beats.empty())
-    {
-      auto& sound = *SoundManager::current();
-
-      while (m_test_loop_start + m_test_note_beats[m_test_next_note]
-        <= m_test_beat)
-      {
-        const int pitch = m_test_note_pitches[m_test_next_note];
-        auto note = sound.create_sound_source(m_test_lead_sample);
-        note->set_relative(true);
-        note->set_gain(1.0f);
-        note->set_pitch(std::pow(2.0f, (pitch - 69) / 12.0f));
-        note->play();
-        sound.manage_source(std::move(note));
-
-        ++m_test_next_note;
-        if (m_test_next_note == m_test_note_beats.size())
-        {
-          m_test_next_note = 0;
-          m_test_loop_start += m_test_loop_beats;
-        }
-      }
-
-      m_test_beat += dt_sec * m_test_bpm / 60.0;
-    }
-  }
-
   bool invincible_timer_started = false;
   float max_invincible_timer_left = 0.f;
 
@@ -841,6 +930,19 @@ GameSession::update(float dt_sec, const Controller& controller)
     }
   } else if (music_object.get_music_type() != LEVEL_MUSIC) {
     music_object.play_music(LEVEL_MUSIC);
+  }
+
+  if (!m_game_pause && !invincible_timer_started &&
+      music_object.get_music_type() == LEVEL_MUSIC)
+  {
+    for (const auto* player : players)
+    {
+      if (player->is_active())
+      {
+        update_adaptive_music(dt_sec, *player);
+        break;
+      }
+    }
   }
 
   // Unpause the game if the menu has been closed.
