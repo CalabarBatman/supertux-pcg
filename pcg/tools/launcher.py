@@ -35,6 +35,25 @@ SLIDERS = [  # (field, label, low, high, step, hint)
     ("decoration", "Scenery", 0.0, 3.0, 0.1, "Trees, rocks, bushes..."),
 ]
 POLL_MS = 100
+CONTROLS_WIDTH = 330           # pixels; the controls column scrolls vertically
+
+
+class ScrollFrame(ttk.Frame):
+    """A frame whose contents scroll vertically. Put widgets in `.inner`."""
+
+    def __init__(self, parent, width, **kwargs):
+        super().__init__(parent, **kwargs)
+        self.canvas = tk.Canvas(self, width=width, highlightthickness=0)
+        bar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=bar.set)
+        bar.pack(side="right", fill="y")
+        self.canvas.pack(side="left", fill="both", expand=True)
+        self.inner = ttk.Frame(self.canvas, padding=10)
+        window = self.canvas.create_window(0, 0, window=self.inner, anchor="nw")
+        # keep the scroll area the size of the contents, and the contents the canvas width
+        self.inner.bind("<Configure>", lambda e: self.canvas.configure(
+            scrollregion=self.canvas.bbox("all")))
+        self.canvas.bind("<Configure>", lambda e: self.canvas.itemconfigure(window, width=e.width))
 
 
 class Launcher(tk.Tk):
@@ -42,7 +61,7 @@ class Launcher(tk.Tk):
         super().__init__()
         self.title("SuperTux PCG — level generator")
         self.geometry("1200x860")
-        self.minsize(1000, 820)
+        self.minsize(800, 500)
         self.sliders = {}            # field -> (variable, set_function)
         self.choices = {}            # field -> StringVar
         self.counts = {}             # field -> (auto BooleanVar, IntVar)
@@ -50,12 +69,14 @@ class Launcher(tk.Tk):
         self.messages = queue.Queue()
         self.preview_image = None
 
-        controls = ttk.Frame(self, padding=10)
+        controls = ScrollFrame(self, CONTROLS_WIDTH)
         controls.pack(side="left", fill="y")
         output = ttk.Frame(self, padding=(0, 10, 10, 10))
         output.pack(side="left", fill="both", expand=True)
-        self._build_controls(controls)
+        self._build_controls(controls.inner)
         self._build_output(output)
+        self.wheel_targets = {controls.canvas: "y", self.canvas: "y"}
+        self._bind_mouse_wheel()
         self.after(POLL_MS, self._poll)
 
     # ── layout ───────────────────────────────────────────────────────────
@@ -91,13 +112,51 @@ class Launcher(tk.Tk):
         ttk.Entry(row, textvariable=self.seed, width=10).pack(side="left", padx=6)
 
     def _build_output(self, parent):
-        self.canvas = tk.Canvas(parent, bg="#222", height=430)
-        scroll = ttk.Scrollbar(parent, orient="horizontal", command=self.canvas.xview)
-        self.canvas.configure(xscrollcommand=scroll.set)
-        self.canvas.pack(fill="both", expand=True)
-        scroll.pack(fill="x")
-        self.log_box = tk.Text(parent, height=12, wrap="word")
-        self.log_box.pack(fill="both", pady=(8, 0))
+        # preview image: scrolls both ways (wheel = up/down, Shift + wheel = sideways)
+        preview = ttk.Frame(parent)
+        preview.pack(fill="both", expand=True)
+        self.canvas = tk.Canvas(preview, bg="#222", height=430, highlightthickness=0)
+        down = ttk.Scrollbar(preview, orient="vertical", command=self.canvas.yview)
+        across = ttk.Scrollbar(preview, orient="horizontal", command=self.canvas.xview)
+        self.canvas.configure(xscrollcommand=across.set, yscrollcommand=down.set)
+        self.canvas.grid(row=0, column=0, sticky="nsew")
+        down.grid(row=0, column=1, sticky="ns")
+        across.grid(row=1, column=0, sticky="ew")
+        preview.rowconfigure(0, weight=1)
+        preview.columnconfigure(0, weight=1)
+
+        # log: scrolls up/down
+        log = ttk.Frame(parent)
+        log.pack(fill="both", pady=(8, 0))
+        self.log_box = tk.Text(log, height=12, wrap="word")
+        log_bar = ttk.Scrollbar(log, orient="vertical", command=self.log_box.yview)
+        self.log_box.configure(yscrollcommand=log_bar.set)
+        log_bar.pack(side="right", fill="y")
+        self.log_box.pack(side="left", fill="both", expand=True)
+
+    # ── mouse wheel ──────────────────────────────────────────────────────
+    def _bind_mouse_wheel(self):
+        """Scroll whichever scrollable area is under the mouse."""
+        for sequence, horizontal in (("<MouseWheel>", False), ("<Shift-MouseWheel>", True)):
+            self.bind_all(sequence, lambda e, h=horizontal: self._on_wheel(e, h))
+        for sequence, steps in (("<Button-4>", -1), ("<Button-5>", 1)):          # Linux
+            self.bind_all(sequence, lambda e, s=steps: self._on_wheel(e, False, s))
+            self.bind_all(f"<Shift-{sequence[1:]}", lambda e, s=steps: self._on_wheel(e, True, s))
+
+    def _on_wheel(self, event, horizontal, steps=None):
+        widget = self.winfo_containing(event.x_root, event.y_root)
+        while widget is not None and widget not in self.wheel_targets:
+            if widget is self.log_box:          # the log scrolls itself
+                return
+            widget = widget.master
+        if widget is None:
+            return
+        if steps is None:                        # Windows: 120 per notch; macOS: small values
+            steps = -int(event.delta / 120) or (-1 if event.delta > 0 else 1)
+        if horizontal:
+            widget.xview_scroll(steps, "units")
+        elif widget.yview() != (0.0, 1.0):       # only scroll if there is something to scroll
+            widget.yview_scroll(steps, "units")
 
     # ── widgets ──────────────────────────────────────────────────────────
     def _slider(self, parent, field, label, low, high, step, hint, default):
