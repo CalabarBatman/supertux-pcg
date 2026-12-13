@@ -37,7 +37,7 @@ evaluation/
     music_gen/
 ```
 
-## Obstacle generator (Moses)
+## Obstacle generator
 
 | Method | Command | Folder |
 |---|---|---|
