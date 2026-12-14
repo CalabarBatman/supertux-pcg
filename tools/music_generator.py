@@ -1,9 +1,10 @@
 """Generate music for SuperTux using a genetic algorithm and musical rules.
+"""Make music for generated SuperTux levels.
 
-Build 24-bar songs with melody, bass, chords, drums, and pauses, then
-export initial and evolved songs as WAV files with settings and timing data.
-Calm and intense versions share the same melody; switching between them
-during gameplay is not implemented here.
+When the game starts a level, it loads the song saved for that level.
+Run this script directly to make WAV files you can listen to.
+The --export-events option saves only the melody for the earlier music test.
+"""
 
 Requires Python 3.9 or later and no third-party packages.
 Sound and output folders are created beside this script.
