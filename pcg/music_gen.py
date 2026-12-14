@@ -1,7 +1,8 @@
 """
-music_gen.py — Music generation (Magdala)
-Phase 1: selects existing SuperTux tracks based on level intensity.
-Phase 2 (TODO): use DEAP GA to generate original musical sequences.
+"""Early version that picked an existing SuperTux track.
+
+The current music generator is in tools/music_generator.py.
+"""
 """
 import random
 
