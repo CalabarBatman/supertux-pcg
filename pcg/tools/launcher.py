@@ -1,8 +1,7 @@
 """
-The generator window: sliders for every control, a preview, and buttons to
+The generator window: sliders for every control, a preview and some buttons to
 open the game.
-
-    python -m pcg.tools.launcher        (play.bat opens this)
+   python -m pcg.tools.launcher        (play.bat opens this)
 """
 import os
 import queue
@@ -59,8 +58,8 @@ class ScrollFrame(ttk.Frame):
 class Launcher(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("SuperTux PCG — level generator")
-        self.geometry("1200x860")
+        self.title("SuperTux PCG level generator")
+        self.geometry("1080x700")
         self.minsize(800, 500)
         self.sliders = {}            # field -> (variable, set_function)
         self.choices = {}            # field -> StringVar
@@ -79,7 +78,7 @@ class Launcher(tk.Tk):
         self._bind_mouse_wheel()
         self.after(POLL_MS, self._poll)
 
-    # ── layout ───────────────────────────────────────────────────────────
+    # layout
     def _build_controls(self, parent):
         ttk.Label(parent, text="Presets").pack(anchor="w")
         grid = ttk.Frame(parent)
@@ -134,7 +133,7 @@ class Launcher(tk.Tk):
         log_bar.pack(side="right", fill="y")
         self.log_box.pack(side="left", fill="both", expand=True)
 
-    # ── mouse wheel ──────────────────────────────────────────────────────
+    # mouse wheel
     def _bind_mouse_wheel(self):
         """Scroll whichever scrollable area is under the mouse."""
         for sequence, horizontal in (("<MouseWheel>", False), ("<Shift-MouseWheel>", True)):
@@ -158,7 +157,7 @@ class Launcher(tk.Tk):
         elif widget.yview() != (0.0, 1.0):       # only scroll if there is something to scroll
             widget.yview_scroll(steps, "units")
 
-    # ── widgets ──────────────────────────────────────────────────────────
+    # widgets -
     def _slider(self, parent, field, label, low, high, step, hint, default):
         frame = ttk.Frame(parent)
         frame.pack(fill="x", pady=2)
@@ -201,7 +200,7 @@ class Launcher(tk.Tk):
         auto.trace_add("write", lambda *_: spin.config(state="disabled" if auto.get() else "normal"))
         self.counts[field] = (auto, number)
 
-    # ── reading the controls ─────────────────────────────────────────────
+    #reading the controls 
     def apply_preset(self, name):
         for field, v in {**PRESET_BASE, **PRESETS[name]}.items():
             self.sliders[field][1](v)
@@ -216,7 +215,7 @@ class Launcher(tk.Tk):
         values["seed"] = int(seed) if seed.isdigit() else None
         return LevelParams(**values)
 
-    # ── actions ──────────────────────────────────────────────────────────
+    #actions
     def log(self, text):
         self.messages.put(("log", text))      # safe from worker threads
 
