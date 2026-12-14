@@ -1,9 +1,8 @@
 """
-Music for the level pipeline: picks an official track by theme and intensity.
+"""Pick the stock track for levels played in the standard SuperTux build.
 
-(Magdala's own music generator is pcg/music_gen.py; this package doesn't modify it.)
-
-    generate_music(theme, intensity, seed) -> model.Music
+The modified game uses the song made by tools/music_generator.py.
+"""
 
 """
 import random
