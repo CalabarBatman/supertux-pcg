@@ -22,6 +22,7 @@ from pcg.generators import generate_background, generate_music, generate_obstacl
 from pcg.model import GeneratedLevel, LevelParams
 from pcg.settings import LEVELSET_DIR, REPORT_DIR, USER_DIR
 from pcg.supertux.level_writer import level_text
+from pcg.supertux.runtime_compat import normalize
 from pcg.supertux.themes import THEMES
 from pcg.supertux.validate import validate
 
@@ -68,7 +69,7 @@ def build(params: LevelParams, log=None) -> GeneratedLevel:
     log(f"  music   : {music.track}")
 
     name = level_name(p)
-    stl = level_text(layout, scenery, music, p.theme, name, seed=p.seed)
+    stl = normalize(level_text(layout, scenery, music, p.theme, name, seed=p.seed))
     problems = validate(stl)
     if problems:
         raise InvalidLevel("level failed validation:\n  - " + "\n  - ".join(problems))

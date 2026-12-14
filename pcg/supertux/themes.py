@@ -62,11 +62,11 @@ THEMES = {
         name="snow",
         cap=Palette(7, (8,), 9),
         surface=Palette(13, (14,), 15),
-        fill=Palette(10, (11, 11, 5368, 5369), 12),
+        fill=Palette(10, (11,), 12),  # 5368/5369 not in the bundled 0.6.3 tileset
         island_cap=Palette(7, (8,), 9),
         island_surface=Palette(13, (14,), 15),
         island_under=Palette(16, (17,), 18),
-        spike=5400,
+        spike=295,  # spike-up tile in the bundled 0.6.3 tileset
         enemies={
             "snowball":         EnemyType(124, 0.0, WALK),
             "mriceblock":       EnemyType(60, 0.0, WALK),
@@ -111,7 +111,7 @@ THEMES = {
         island_cap=Palette(2384, (2385,), 2386),
         island_surface=Palette(2387, (2388,), 2389),
         island_under=Palette(2393, (2394,), 2395),
-        spike=5400,
+        spike=295,  # spike-up tile in the bundled 0.6.3 tileset
         ceiling_fill=Palette(2390, (2391,), 2392),
         ceiling_bottom=Palette(2393, (2394,), 2395),
         enemies={

@@ -96,7 +96,11 @@ def _read_tile_block(block, out):
     ids = [int(v) for v in sexpr.get(block, "ids")[1:]]
     attrs_node = sexpr.get(block, "attributes")
     attrs = [int(v) for v in attrs_node[1:]] if attrs_node else []
-    images = sexpr.get(block, "images")
+    # Newer SuperTux tilesets use the singular `(image ...)` node for
+    # compressed tile blocks; older files use `(images ...)`.  Accept both so
+    # style learning can recover the theme tile IDs instead of treating every
+    # block as asset-less.
+    images = sexpr.get(block, "images") or sexpr.get(block, "image")
     image, _ = _first_image(images) if images else (None, None)
     if not image:
         return
